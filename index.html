@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doğruluk Testi (deneme)</title>
+  <style>
+    body { font-family: -apple-system, Roboto, Segoe UI, sans-serif; background: #0b1628; color: #f1f5f9; margin: 0; padding: 14px; }
+    h1 { font-size: 1.1rem; margin: 4px 0 10px; }
+    .note { font-size: .78rem; color: #fbbf24; background: rgba(245,158,11,.1); border: 1px solid rgba(245,158,11,.35); border-radius: 10px; padding: 8px 10px; margin-bottom: 12px; }
+    form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    label { font-size: .75rem; color: #94a3b8; display: flex; flex-direction: column; gap: 4px; }
+    input { background: #111c31; color: #f1f5f9; border: 1px solid #23324f; border-radius: 8px; padding: 7px; font-size: .9rem; }
+    button { grid-column: 1 / -1; background: #38bdf8; color: #061224; border: 0; border-radius: 10px; padding: 10px; font-weight: 700; font-size: .95rem; }
+    button:disabled { opacity: .6; }
+    #status { font-size: .82rem; color: #cbd5e1; min-height: 1.2em; margin-bottom: 8px; }
+    .err { color: #fca5a5 !important; }
+    table { width: 100%; border-collapse: collapse; font-size: .78rem; margin-bottom: 14px; }
+    th, td { border-bottom: 1px solid #1e2b45; padding: 6px 4px; text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    h2 { font-size: .9rem; color: #7dd3fc; margin: 14px 0 6px; }
+  </style>
+</head>
+<body>
+  <h1>Doğruluk Testi <span style="font-size:.75rem;color:#94a3b8;">(deneme aşaması)</span></h1>
+  <div class="note">Bu sayfa ana uygulamadan ayrıdır. Gerçek tahminler ile gerçekleşen değerler karşılaştırılır. Arşiv verisi birkaç gün gecikmeli gelir; bitiş tarihini en az 7 gün öncesi seçin.</div>
+  <form id="f">
+    <label>Enlem<input id="lat" value="37.59" inputmode="decimal" /></label>
+    <label>Boylam<input id="lon" value="36.94" inputmode="decimal" /></label>
+    <label>Başlangıç<input id="start" type="date" /></label>
+    <label>Bitiş<input id="end" type="date" /></label>
+    <button id="go" type="submit">Hesapla</button>
+  </form>
+  <div id="status"></div>
+  <div id="out"></div>
+  <script src="dogruluk-core.js"></script>
+  <script src="dogruluk-app.js"></script>
+</body>
+</html>
