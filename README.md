@@ -11,8 +11,10 @@ Open-Meteo'nun geçmiş tahminlerini (previous-runs API) gerçekleşen değerler
 - `.github/workflows/daily-accuracy.yml` her gün 07:30 Türkiye saatinde çalışır (elle de başlatılabilir: Actions → Günlük doğruluk ölçümü → Run workflow).
 - Her çalıştırma son 7 günü ölçer. Pencere, bugünden 7 gün önce biten 7 günlük aralıktır; çünkü arşiv verisi birkaç gün gecikmeli gelir.
 - Sonuçlar:
-  - `results/daily-YYYY-MM-DD.json`: o günkü tam sonuç
-  - `results/history.csv`: tüm günlerin özet tablosu (her gün bir satır/model/ufuk). Aynı gün iki kez çalışırsa satır çoğalmaz.
+  - `results/daily-YYYY-MM-DD-<konum>.json`: o günkü tam sonuç (konum başına bir dosya)
+  - `results/history.csv`: tüm günlerin özet tablosu (konum × model × ufuk). Aynı gün iki kez çalışırsa o günün satırları yenilenir, çoğalmaz. Başlık değişirse eski dosya `history-eski-*.csv` olarak saklanır.
+- `olasilik_durum`: `ok` (değerler 0–100), `hepsi_sifir` (kural hesaplanmadı), `belirsiz_olcek` (kural hesaplanmadı). `hibrit_ile_ayni`: model, Hibrit ile birebir aynı sonuç veriyorsa `evet`.
+- Konumlar: Kahramanmaraş ve İstanbul (Hibrit ile ICON'un konuma göre ayrışıp ayrışmadığını görmek için).
 - `yeterli` sütunu: örnek sayısı 48 saatin altındaysa `hayir`. Bu sonuçlara güvenmeyin.
 
 ## Dosyalar
@@ -22,7 +24,7 @@ Open-Meteo'nun geçmiş tahminlerini (previous-runs API) gerçekleşen değerler
 - `index.html`, `dogruluk-app.js` — tarayıcıda elle hesaplama sayfası
 
 ## Durum
-- Birim testleri: 14/14
+- Birim testleri: 18/18
 - Günlük betik: sahte API ile test edildi (başarılı çalıştırma, tekrar çalıştırma, bozuk yanıt)
 - **Gerçek API yanıtı henüz doğrulanmadı.** İlk çalıştırmanın Actions sekmesindeki kaydına bakın. Hata varsa mesajı paylaşın.
 
