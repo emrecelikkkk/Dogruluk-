@@ -1,0 +1,433 @@
+{
+  "olcumTarihi": "2026-12-12",
+  "konum": {
+    "lat": "37.59",
+    "lon": "36.94"
+  },
+  "pencere": {
+    "start": "2026-11-29",
+    "end": "2026-12-05"
+  },
+  "sonuclar": [
+    {
+      "model": "Hibrit (uygulama)",
+      "ufuk": 1,
+      "sicaklik": {
+        "n": 168,
+        "bias": 0.25,
+        "mae": 0.84,
+        "rmse": 1.03
+      },
+      "ruzgar": {
+        "mae": 1.94,
+        "n": 168
+      },
+      "yagis": {
+        "n": 168,
+        "hits": 48,
+        "misses": 29,
+        "falseAlarms": 14,
+        "correctNegatives": 77,
+        "pod": 0.62,
+        "far": 0.23,
+        "csi": 0.53
+      },
+      "kural": {
+        "n": 168,
+        "hits": 0,
+        "misses": 77,
+        "falseAlarms": 0,
+        "correctNegatives": 91,
+        "pod": 0,
+        "far": null,
+        "csi": 0
+      },
+      "yeterli": true
+    },
+    {
+      "model": "Hibrit (uygulama)",
+      "ufuk": 2,
+      "sicaklik": {
+        "n": 168,
+        "bias": 0.17,
+        "mae": 0.85,
+        "rmse": 1.03
+      },
+      "ruzgar": {
+        "mae": 2.04,
+        "n": 168
+      },
+      "yagis": {
+        "n": 168,
+        "hits": 49,
+        "misses": 28,
+        "falseAlarms": 19,
+        "correctNegatives": 72,
+        "pod": 0.64,
+        "far": 0.28,
+        "csi": 0.51
+      },
+      "kural": {
+        "n": 168,
+        "hits": 0,
+        "misses": 77,
+        "falseAlarms": 0,
+        "correctNegatives": 91,
+        "pod": 0,
+        "far": null,
+        "csi": 0
+      },
+      "yeterli": true
+    },
+    {
+      "model": "Hibrit (uygulama)",
+      "ufuk": 3,
+      "sicaklik": {
+        "n": 168,
+        "bias": 0.1,
+        "mae": 0.86,
+        "rmse": 1.05
+      },
+      "ruzgar": {
+        "mae": 2.91,
+        "n": 168
+      },
+      "yagis": {
+        "n": 168,
+        "hits": 36,
+        "misses": 41,
+        "falseAlarms": 16,
+        "correctNegatives": 75,
+        "pod": 0.47,
+        "far": 0.31,
+        "csi": 0.39
+      },
+      "kural": {
+        "n": 168,
+        "hits": 0,
+        "misses": 77,
+        "falseAlarms": 0,
+        "correctNegatives": 91,
+        "pod": 0,
+        "far": null,
+        "csi": 0
+      },
+      "yeterli": true
+    },
+    {
+      "model": "ECMWF",
+      "ufuk": 1,
+      "sicaklik": {
+        "n": 168,
+        "bias": -0.5,
+        "mae": 0.71,
+        "rmse": 0.9
+      },
+      "ruzgar": {
+        "mae": 1.81,
+        "n": 168
+      },
+      "yagis": {
+        "n": 168,
+        "hits": 60,
+        "misses": 17,
+        "falseAlarms": 15,
+        "correctNegatives": 76,
+        "pod": 0.78,
+        "far": 0.2,
+        "csi": 0.65
+      },
+      "kural": {
+        "n": 168,
+        "hits": 0,
+        "misses": 77,
+        "falseAlarms": 0,
+        "correctNegatives": 91,
+        "pod": 0,
+        "far": null,
+        "csi": 0
+      },
+      "yeterli": true
+    },
+    {
+      "model": "ECMWF",
+      "ufuk": 2,
+      "sicaklik": {
+        "n": 168,
+        "bias": -0.49,
+        "mae": 0.92,
+        "rmse": 1.22
+      },
+      "ruzgar": {
+        "mae": 2.38,
+        "n": 168
+      },
+      "yagis": {
+        "n": 168,
+        "hits": 36,
+        "misses": 41,
+        "falseAlarms": 21,
+        "correctNegatives": 70,
+        "pod": 0.47,
+        "far": 0.37,
+        "csi": 0.37
+      },
+      "kural": {
+        "n": 168,
+        "hits": 0,
+        "misses": 77,
+        "falseAlarms": 0,
+        "correctNegatives": 91,
+        "pod": 0,
+        "far": null,
+        "csi": 0
+      },
+      "yeterli": true
+    },
+    {
+      "model": "ECMWF",
+      "ufuk": 3,
+      "sicaklik": {
+        "n": 168,
+        "bias": -0.65,
+        "mae": 0.87,
+        "rmse": 1.14
+      },
+      "ruzgar": {
+        "mae": 2.14,
+        "n": 168
+      },
+      "yagis": {
+        "n": 168,
+        "hits": 38,
+        "misses": 39,
+        "falseAlarms": 16,
+        "correctNegatives": 75,
+        "pod": 0.49,
+        "far": 0.3,
+        "csi": 0.41
+      },
+      "kural": {
+        "n": 168,
+        "hits": 0,
+        "misses": 77,
+        "falseAlarms": 0,
+        "correctNegatives": 91,
+        "pod": 0,
+        "far": null,
+        "csi": 0
+      },
+      "yeterli": true
+    },
+    {
+      "model": "GFS",
+      "ufuk": 1,
+      "sicaklik": {
+        "n": 168,
+        "bias": 0.06,
+        "mae": 0.84,
+        "rmse": 1.03
+      },
+      "ruzgar": {
+        "mae": 2.93,
+        "n": 168
+      },
+      "yagis": {
+        "n": 168,
+        "hits": 54,
+        "misses": 23,
+        "falseAlarms": 12,
+        "correctNegatives": 79,
+        "pod": 0.7,
+        "far": 0.18,
+        "csi": 0.61
+      },
+      "kural": {
+        "n": 168,
+        "hits": 0,
+        "misses": 77,
+        "falseAlarms": 0,
+        "correctNegatives": 91,
+        "pod": 0,
+        "far": null,
+        "csi": 0
+      },
+      "yeterli": true
+    },
+    {
+      "model": "GFS",
+      "ufuk": 2,
+      "sicaklik": {
+        "n": 168,
+        "bias": 0.14,
+        "mae": 0.87,
+        "rmse": 1.06
+      },
+      "ruzgar": {
+        "mae": 3.04,
+        "n": 168
+      },
+      "yagis": {
+        "n": 168,
+        "hits": 44,
+        "misses": 33,
+        "falseAlarms": 13,
+        "correctNegatives": 78,
+        "pod": 0.57,
+        "far": 0.23,
+        "csi": 0.49
+      },
+      "kural": {
+        "n": 168,
+        "hits": 0,
+        "misses": 77,
+        "falseAlarms": 0,
+        "correctNegatives": 91,
+        "pod": 0,
+        "far": null,
+        "csi": 0
+      },
+      "yeterli": true
+    },
+    {
+      "model": "GFS",
+      "ufuk": 3,
+      "sicaklik": {
+        "n": 168,
+        "bias": 0.11,
+        "mae": 0.84,
+        "rmse": 1.04
+      },
+      "ruzgar": {
+        "mae": 2.73,
+        "n": 168
+      },
+      "yagis": {
+        "n": 168,
+        "hits": 42,
+        "misses": 35,
+        "falseAlarms": 10,
+        "correctNegatives": 81,
+        "pod": 0.55,
+        "far": 0.19,
+        "csi": 0.48
+      },
+      "kural": {
+        "n": 168,
+        "hits": 0,
+        "misses": 77,
+        "falseAlarms": 0,
+        "correctNegatives": 91,
+        "pod": 0,
+        "far": null,
+        "csi": 0
+      },
+      "yeterli": true
+    },
+    {
+      "model": "ICON",
+      "ufuk": 1,
+      "sicaklik": {
+        "n": 168,
+        "bias": 0.25,
+        "mae": 0.84,
+        "rmse": 1.03
+      },
+      "ruzgar": {
+        "mae": 1.94,
+        "n": 168
+      },
+      "yagis": {
+        "n": 168,
+        "hits": 48,
+        "misses": 29,
+        "falseAlarms": 14,
+        "correctNegatives": 77,
+        "pod": 0.62,
+        "far": 0.23,
+        "csi": 0.53
+      },
+      "kural": {
+        "n": 168,
+        "hits": 0,
+        "misses": 77,
+        "falseAlarms": 0,
+        "correctNegatives": 91,
+        "pod": 0,
+        "far": null,
+        "csi": 0
+      },
+      "yeterli": true
+    },
+    {
+      "model": "ICON",
+      "ufuk": 2,
+      "sicaklik": {
+        "n": 168,
+        "bias": 0.17,
+        "mae": 0.85,
+        "rmse": 1.03
+      },
+      "ruzgar": {
+        "mae": 2.04,
+        "n": 168
+      },
+      "yagis": {
+        "n": 168,
+        "hits": 49,
+        "misses": 28,
+        "falseAlarms": 19,
+        "correctNegatives": 72,
+        "pod": 0.64,
+        "far": 0.28,
+        "csi": 0.51
+      },
+      "kural": {
+        "n": 168,
+        "hits": 0,
+        "misses": 77,
+        "falseAlarms": 0,
+        "correctNegatives": 91,
+        "pod": 0,
+        "far": null,
+        "csi": 0
+      },
+      "yeterli": true
+    },
+    {
+      "model": "ICON",
+      "ufuk": 3,
+      "sicaklik": {
+        "n": 168,
+        "bias": 0.1,
+        "mae": 0.86,
+        "rmse": 1.05
+      },
+      "ruzgar": {
+        "mae": 2.91,
+        "n": 168
+      },
+      "yagis": {
+        "n": 168,
+        "hits": 36,
+        "misses": 41,
+        "falseAlarms": 16,
+        "correctNegatives": 75,
+        "pod": 0.47,
+        "far": 0.31,
+        "csi": 0.39
+      },
+      "kural": {
+        "n": 168,
+        "hits": 0,
+        "misses": 77,
+        "falseAlarms": 0,
+        "correctNegatives": 91,
+        "pod": 0,
+        "far": null,
+        "csi": 0
+      },
+      "yeterli": true
+    }
+  ]
+}
