@@ -53,6 +53,36 @@ function findKey(hourly, base) {
   return Object.keys(hourly).find(k => k.startsWith(base + "_")) || null;
 }
 
+// Uygulamadaki yağış uyarısı eşiği (olasılık %). Uygulama kodundaki yağış kuralıyla aynı olmalı.
+const UYGULAMA_ESIK = 40;
+
+// Bir model ve bir tahmin ufku için tüm ölçümleri tek seferde hesaplar (betik ve sayfa aynı fonksiyonu kullanır).
+function horizonStats(h, obs, u) {
+  const kT = findKey(h, `temperature_2m_previous_day${u}`);
+  const kP = findKey(h, `precipitation_previous_day${u}`);
+  const kW = findKey(h, `wind_speed_10m_previous_day${u}`);
+  const kO = findKey(h, `precipitation_probability_previous_day${u}`);
+  if (!kT || !kP || !kW) throw new Error(`${u}. gün alanları bulunamadı`);
+  const sic = alignByTime(h.time, h[kT], obs.time, obs.temperature_2m);
+  const yag = alignByTime(h.time, h[kP], obs.time, obs.precipitation);
+  const rzg = alignByTime(h.time, h[kW], obs.time, obs.wind_speed_10m);
+  const rzgM = continuousMetrics(rzg);
+  let kural = null;
+  if (kO) {
+    // Uygulama kuralı: olasılık >= eşik → "yağış var" dersin. Gerçek: yağış >= 0,1 mm.
+    const olas = alignByTime(h.time, h[kO], obs.time, obs.precipitation);
+    const ikili = olas.map(p => ({ f: p.f >= UYGULAMA_ESIK ? 1 : 0, o: p.o >= 0.1 ? 1 : 0 }));
+    kural = precipContingency(ikili, 0.5);
+  }
+  return {
+    ufuk: u,
+    sicaklik: continuousMetrics(sic),
+    ruzgar: { mae: rzgM.mae, n: rzgM.n },
+    yagis: precipContingency(yag, 0.1),
+    kural,
+  };
+}
+
 if (typeof module !== "undefined") {
-  module.exports = { alignByTime, continuousMetrics, precipContingency, horizonOfKey, findKey };
+  module.exports = { alignByTime, continuousMetrics, precipContingency, horizonOfKey, findKey, horizonStats, UYGULAMA_ESIK };
 }
