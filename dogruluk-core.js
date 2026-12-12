@@ -56,6 +56,29 @@ function findKey(hourly, base) {
 // Uygulamadaki yağış uyarısı eşiği (olasılık %). Uygulama kodundaki yağış kuralıyla aynı olmalı.
 const UYGULAMA_ESIK = 40;
 
+// Olasılık alanı tanısı. Kural yalnızca durum === "ok" iken değerlendirilir.
+//  alan_yok: alan API yanıtında yok
+//  bos: alan var ama sayı yok
+//  hepsi_sifir: tüm değerler 0 (API'nin eksik veri yerine sıfır döndürmesi olası; kural güvenilmez)
+//  belirsiz_olcek: değerler 0-1 aralığında (oran mı yüzde mi belli değil)
+//  ok: değerler 0-100 aralığında (en az bir değer 1'den büyük)
+function olasilikTanisi(h, u) {
+  const k = findKey(h, `precipitation_probability_previous_day${u}`);
+  if (!k) return { durum: "alan_yok", alanVar: false, kuralGecerli: false };
+  const degerler = (h[k] || []).map(Number).filter(Number.isFinite);
+  if (!degerler.length) return { durum: "bos", alanVar: true, anahtar: k, sayi: 0, kuralGecerli: false };
+  const maks = Math.max(...degerler);
+  let durum, olcek;
+  if (maks === 0) { durum = "hepsi_sifir"; olcek = "belirsiz (tüm değerler 0)"; }
+  else if (maks > 1) { durum = "ok"; olcek = "0-100 (yüzde)"; }
+  else { durum = "belirsiz_olcek"; olcek = "belirsiz (0-1 veya düşük yüzde)"; }
+  return {
+    durum, alanVar: true, anahtar: k, sayi: degerler.length, maks: +maks.toFixed(2),
+    esikUstuSaat: degerler.filter(v => v >= UYGULAMA_ESIK).length,
+    olcek, kuralGecerli: durum === "ok",
+  };
+}
+
 // Bir model ve bir tahmin ufku için tüm ölçümleri tek seferde hesaplar (betik ve sayfa aynı fonksiyonu kullanır).
 function horizonStats(h, obs, u) {
   const kT = findKey(h, `temperature_2m_previous_day${u}`);
@@ -67,8 +90,9 @@ function horizonStats(h, obs, u) {
   const yag = alignByTime(h.time, h[kP], obs.time, obs.precipitation);
   const rzg = alignByTime(h.time, h[kW], obs.time, obs.wind_speed_10m);
   const rzgM = continuousMetrics(rzg);
+  const olasilik = olasilikTanisi(h, u);
   let kural = null;
-  if (kO) {
+  if (kO && olasilik.kuralGecerli) {
     // Uygulama kuralı: olasılık >= eşik → "yağış var" dersin. Gerçek: yağış >= 0,1 mm.
     const olas = alignByTime(h.time, h[kO], obs.time, obs.precipitation);
     const ikili = olas.map(p => ({ f: p.f >= UYGULAMA_ESIK ? 1 : 0, o: p.o >= 0.1 ? 1 : 0 }));
@@ -80,9 +104,10 @@ function horizonStats(h, obs, u) {
     ruzgar: { mae: rzgM.mae, n: rzgM.n },
     yagis: precipContingency(yag, 0.1),
     kural,
+    olasilik,
   };
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { alignByTime, continuousMetrics, precipContingency, horizonOfKey, findKey, horizonStats, UYGULAMA_ESIK };
+  module.exports = { alignByTime, continuousMetrics, precipContingency, horizonOfKey, findKey, horizonStats, olasilikTanisi, UYGULAMA_ESIK };
 }
