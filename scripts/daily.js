@@ -58,10 +58,29 @@ async function olc(p) {
         model: m.ad, ufuk: u,
         sicaklik: st.sicaklik, ruzgar: st.ruzgar, yagis: st.yagis, kural: st.kural,
         yeterli: st.sicaklik.n >= MIN_N,
+        olasilik: olasilikTanisi(h, u),
       });
     }
   }
   return sonuclar;
+}
+
+// Tanı: uygulama kuralının girdisi olan olasılık alanı gerçekten var mı, değerleri hangi ölçekte?
+// Kuralın neden tetiklenmediğini görmek için JSON'a yazılır (karar için değil).
+function olasilikTanisi(h, u) {
+  const k = C.findKey(h, `precipitation_probability_previous_day${u}`);
+  if (!k) return { alanVar: false };
+  const degerler = (h[k] || []).map(Number).filter(Number.isFinite);
+  if (!degerler.length) return { alanVar: true, sayi: 0 };
+  const maks = Math.max(...degerler);
+  return {
+    alanVar: true,
+    anahtar: k,
+    sayi: degerler.length,
+    maks: +maks.toFixed(2),
+    esikUstuSaat: degerler.filter(v => v >= C.UYGULAMA_ESIK).length,
+    olcek: maks <= 1 ? '0-1 (olasılık oranı?)' : '0-100 (yüzde)',
+  };
 }
 
 const CSV_BASLIK = 'olcum_tarihi,pencere_bas,pencere_bit,model,ufuk_gun,sicaklik_yanlilik,sicaklik_mae,sicaklik_rmse,ruzgar_mae,yagis_pod,yagis_far,yagis_csi,kural_pod,kural_far,kural_csi,n,yeterli';
