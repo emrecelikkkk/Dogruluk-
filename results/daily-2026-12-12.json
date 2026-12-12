@@ -42,7 +42,15 @@
         "far": null,
         "csi": 0
       },
-      "yeterli": true
+      "yeterli": true,
+      "olasilik": {
+        "alanVar": true,
+        "anahtar": "precipitation_probability_previous_day1",
+        "sayi": 168,
+        "maks": 0,
+        "esikUstuSaat": 0,
+        "olcek": "0-1 (olasılık oranı?)"
+      }
     },
     {
       "model": "Hibrit (uygulama)",
@@ -77,7 +85,15 @@
         "far": null,
         "csi": 0
       },
-      "yeterli": true
+      "yeterli": true,
+      "olasilik": {
+        "alanVar": true,
+        "anahtar": "precipitation_probability_previous_day2",
+        "sayi": 168,
+        "maks": 0,
+        "esikUstuSaat": 0,
+        "olcek": "0-1 (olasılık oranı?)"
+      }
     },
     {
       "model": "Hibrit (uygulama)",
@@ -112,7 +128,15 @@
         "far": null,
         "csi": 0
       },
-      "yeterli": true
+      "yeterli": true,
+      "olasilik": {
+        "alanVar": true,
+        "anahtar": "precipitation_probability_previous_day3",
+        "sayi": 168,
+        "maks": 0,
+        "esikUstuSaat": 0,
+        "olcek": "0-1 (olasılık oranı?)"
+      }
     },
     {
       "model": "ECMWF",
@@ -147,7 +171,15 @@
         "far": null,
         "csi": 0
       },
-      "yeterli": true
+      "yeterli": true,
+      "olasilik": {
+        "alanVar": true,
+        "anahtar": "precipitation_probability_previous_day1",
+        "sayi": 168,
+        "maks": 0,
+        "esikUstuSaat": 0,
+        "olcek": "0-1 (olasılık oranı?)"
+      }
     },
     {
       "model": "ECMWF",
@@ -182,7 +214,15 @@
         "far": null,
         "csi": 0
       },
-      "yeterli": true
+      "yeterli": true,
+      "olasilik": {
+        "alanVar": true,
+        "anahtar": "precipitation_probability_previous_day2",
+        "sayi": 168,
+        "maks": 0,
+        "esikUstuSaat": 0,
+        "olcek": "0-1 (olasılık oranı?)"
+      }
     },
     {
       "model": "ECMWF",
@@ -217,7 +257,15 @@
         "far": null,
         "csi": 0
       },
-      "yeterli": true
+      "yeterli": true,
+      "olasilik": {
+        "alanVar": true,
+        "anahtar": "precipitation_probability_previous_day3",
+        "sayi": 168,
+        "maks": 0,
+        "esikUstuSaat": 0,
+        "olcek": "0-1 (olasılık oranı?)"
+      }
     },
     {
       "model": "GFS",
@@ -252,7 +300,15 @@
         "far": null,
         "csi": 0
       },
-      "yeterli": true
+      "yeterli": true,
+      "olasilik": {
+        "alanVar": true,
+        "anahtar": "precipitation_probability_previous_day1",
+        "sayi": 168,
+        "maks": 0,
+        "esikUstuSaat": 0,
+        "olcek": "0-1 (olasılık oranı?)"
+      }
     },
     {
       "model": "GFS",
@@ -287,7 +343,15 @@
         "far": null,
         "csi": 0
       },
-      "yeterli": true
+      "yeterli": true,
+      "olasilik": {
+        "alanVar": true,
+        "anahtar": "precipitation_probability_previous_day2",
+        "sayi": 168,
+        "maks": 0,
+        "esikUstuSaat": 0,
+        "olcek": "0-1 (olasılık oranı?)"
+      }
     },
     {
       "model": "GFS",
@@ -322,7 +386,15 @@
         "far": null,
         "csi": 0
       },
-      "yeterli": true
+      "yeterli": true,
+      "olasilik": {
+        "alanVar": true,
+        "anahtar": "precipitation_probability_previous_day3",
+        "sayi": 168,
+        "maks": 0,
+        "esikUstuSaat": 0,
+        "olcek": "0-1 (olasılık oranı?)"
+      }
     },
     {
       "model": "ICON",
@@ -357,7 +429,15 @@
         "far": null,
         "csi": 0
       },
-      "yeterli": true
+      "yeterli": true,
+      "olasilik": {
+        "alanVar": true,
+        "anahtar": "precipitation_probability_previous_day1",
+        "sayi": 168,
+        "maks": 0,
+        "esikUstuSaat": 0,
+        "olcek": "0-1 (olasılık oranı?)"
+      }
     },
     {
       "model": "ICON",
@@ -392,7 +472,15 @@
         "far": null,
         "csi": 0
       },
-      "yeterli": true
+      "yeterli": true,
+      "olasilik": {
+        "alanVar": true,
+        "anahtar": "precipitation_probability_previous_day2",
+        "sayi": 168,
+        "maks": 0,
+        "esikUstuSaat": 0,
+        "olcek": "0-1 (olasılık oranı?)"
+      }
     },
     {
       "model": "ICON",
@@ -427,7 +515,15 @@
         "far": null,
         "csi": 0
       },
-      "yeterli": true
+      "yeterli": true,
+      "olasilik": {
+        "alanVar": true,
+        "anahtar": "precipitation_probability_previous_day3",
+        "sayi": 168,
+        "maks": 0,
+        "esikUstuSaat": 0,
+        "olcek": "0-1 (olasılık oranı?)"
+      }
     }
   ]
 }
