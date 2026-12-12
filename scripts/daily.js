@@ -1,15 +1,19 @@
-// Günlük doğruluk ölçümü: son 7 gün (7 gün öncesine kadar) için tahmin ve gerçekleşen değerleri karşılaştırır.
-// Çıktı: results/daily-YYYY-MM-DD.json ve results/history.csv (her çalıştırmada bir satır ekler).
-// Ortam değişkenleri (isteğe bağlı): LAT, LON, ARCHIVE_BASE, PREV_BASE, RESULTS_DIR, TODAY (YYYY-MM-DD, test için)
+// Günlük doğruluk ölçümü: her konum için son 7 günün (7 gün öncesine kadar biten pencere) tahminlerini gerçekleşenlerle karşılaştırır.
+// Çıktı: results/daily-YYYY-MM-DD-<konum>.json ve results/history.csv (her çalıştırmada konum × model × ufuk satırları).
+// Ortam değişkenleri (isteğe bağlı): ARCHIVE_BASE, PREV_BASE, RESULTS_DIR, TODAY (YYYY-MM-DD, test için)
 const fs = require('fs');
 const path = require('path');
 const C = require('../dogruluk-core.js');
 
-const LAT = process.env.LAT || '37.59';
-const LON = process.env.LON || '36.94';
 const ARCHIVE_BASE = process.env.ARCHIVE_BASE || 'https://archive-api.open-meteo.com';
 const PREV_BASE = process.env.PREV_BASE || 'https://previous-runs-api.open-meteo.com';
 const RESULTS_DIR = process.env.RESULTS_DIR || path.join(__dirname, '..', 'results');
+
+// İki konum: Hibrit ile ICON'un aynı çıkmasının konuma bağlı olup olmadığını görmek için.
+const KONUMLAR = [
+  { id: 'kahramanmaras', ad: 'Kahramanmaraş', lat: '37.59', lon: '36.94' },
+  { id: 'istanbul', ad: 'İstanbul', lat: '41.01', lon: '28.98' },
+];
 // "Hibrit (uygulama)" uygulamanın gösterdiği değerdir (Open-Meteo best_match). Diğerleri tekil modeller.
 const MODELLER = [
   { ad: 'Hibrit (uygulama)', kod: 'best_match' },
@@ -41,75 +45,90 @@ async function getir(url, etiket) {
   return data.hourly;
 }
 
-function sorgu(p) {
-  return `latitude=${LAT}&longitude=${LON}&start_date=${p.start}&end_date=${p.end}&timezone=GMT&timeformat=unixtime`;
+function sorgu(k, p) {
+  return `latitude=${k.lat}&longitude=${k.lon}&start_date=${p.start}&end_date=${p.end}&timezone=GMT&timeformat=unixtime`;
 }
 
-async function olc(p) {
-  const obs = await getir(`${ARCHIVE_BASE}/v1/archive?${sorgu(p)}&hourly=temperature_2m,precipitation,wind_speed_10m`, 'Gerçekleşen (ERA5)');
+// Hibrit ile bir modelin sonuçları birebir aynı mı? (aynı veri = bağımsız değil)
+function ayniSonuc(a, b) {
+  const ozet = s => JSON.stringify({ sicaklik: s.sicaklik, ruzgar: s.ruzgar, yagis: s.yagis });
+  return ozet(a) === ozet(b);
+}
+
+async function olcKonum(k, p) {
+  const obs = await getir(`${ARCHIVE_BASE}/v1/archive?${sorgu(k, p)}&hourly=temperature_2m,precipitation,wind_speed_10m`, `${k.ad} gerçekleşen (ERA5)`);
   const sonuclar = [];
   for (const m of MODELLER) {
     const alanlar = [];
     for (const u of UFUKLAR) for (const d of DEGISKENLER) alanlar.push(`${d}_previous_day${u}`);
-    const h = await getir(`${PREV_BASE}/v1/forecast?${sorgu(p)}&hourly=${alanlar.join(',')}&models=${m.kod}`, `${m.ad} tahmini`);
+    const h = await getir(`${PREV_BASE}/v1/forecast?${sorgu(k, p)}&hourly=${alanlar.join(',')}&models=${m.kod}`, `${k.ad} · ${m.ad} tahmini`);
     for (const u of UFUKLAR) {
       const st = C.horizonStats(h, obs, u);
       sonuclar.push({
         model: m.ad, ufuk: u,
-        sicaklik: st.sicaklik, ruzgar: st.ruzgar, yagis: st.yagis, kural: st.kural,
+        sicaklik: st.sicaklik, ruzgar: st.ruzgar, yagis: st.yagis,
+        kural: st.kural, olasilik: st.olasilik,
         yeterli: st.sicaklik.n >= MIN_N,
-        olasilik: olasilikTanisi(h, u),
+        hibritIleAyni: null,
       });
     }
+  }
+  // Hibrit ile aynı ufukta her model için eşitlik kontrolü
+  for (const s of sonuclar) {
+    if (s.model === 'Hibrit (uygulama)') continue;
+    const hibrit = sonuclar.find(x => x.model === 'Hibrit (uygulama)' && x.ufuk === s.ufuk);
+    s.hibritIleAyni = hibrit ? ayniSonuc(hibrit, s) : null;
   }
   return sonuclar;
 }
 
-// Tanı: uygulama kuralının girdisi olan olasılık alanı gerçekten var mı, değerleri hangi ölçekte?
-// Kuralın neden tetiklenmediğini görmek için JSON'a yazılır (karar için değil).
-function olasilikTanisi(h, u) {
-  const k = C.findKey(h, `precipitation_probability_previous_day${u}`);
-  if (!k) return { alanVar: false };
-  const degerler = (h[k] || []).map(Number).filter(Number.isFinite);
-  if (!degerler.length) return { alanVar: true, sayi: 0 };
-  const maks = Math.max(...degerler);
-  return {
-    alanVar: true,
-    anahtar: k,
-    sayi: degerler.length,
-    maks: +maks.toFixed(2),
-    esikUstuSaat: degerler.filter(v => v >= C.UYGULAMA_ESIK).length,
-    olcek: maks <= 1 ? '0-1 (olasılık oranı?)' : '0-100 (yüzde)',
-  };
-}
-
-const CSV_BASLIK = 'olcum_tarihi,pencere_bas,pencere_bit,model,ufuk_gun,sicaklik_yanlilik,sicaklik_mae,sicaklik_rmse,ruzgar_mae,yagis_pod,yagis_far,yagis_csi,kural_pod,kural_far,kural_csi,n,yeterli';
+const CSV_BASLIK = 'olcum_tarihi,konum,pencere_bas,pencere_bit,model,ufuk_gun,sicaklik_yanlilik,sicaklik_mae,sicaklik_rmse,ruzgar_mae,yagis_pod,yagis_far,yagis_csi,kural_pod,kural_far,kural_csi,olasilik_durum,hibrit_ile_ayni,n,yeterli';
 const bos = v => (v === null || v === undefined ? '' : v);
+
+// Eski CSV başlığı farklıysa eski dosyayı saklayıp yenisiyle başla (karışmasın)
+function csvHazirla(csvYol) {
+  if (fs.existsSync(csvYol)) {
+    const ilk = fs.readFileSync(csvYol, 'utf8').split('\n')[0];
+    if (ilk !== CSV_BASLIK) {
+      fs.renameSync(csvYol, csvYol.replace(/\.csv$/, `-eski-${Date.now()}.csv`));
+    }
+  }
+  if (!fs.existsSync(csvYol)) fs.writeFileSync(csvYol, CSV_BASLIK + '\n');
+}
 
 async function main() {
   const bugun = process.env.TODAY || gun(new Date());
   const p = pencere(bugun);
-  const sonuclar = await olc(p);
   fs.mkdirSync(RESULTS_DIR, { recursive: true });
 
-  const jsonYol = path.join(RESULTS_DIR, `daily-${bugun}.json`);
-  fs.writeFileSync(jsonYol, JSON.stringify({ olcumTarihi: bugun, konum: { lat: LAT, lon: LON }, pencere: p, sonuclar }, null, 2) + '\n');
-
   const csvYol = path.join(RESULTS_DIR, 'history.csv');
-  if (!fs.existsSync(csvYol)) fs.writeFileSync(csvYol, CSV_BASLIK + '\n');
-  const satirlar = sonuclar.map(s => [
-    bugun, p.start, p.end, s.model, s.ufuk,
-    bos(s.sicaklik.bias), bos(s.sicaklik.mae), bos(s.sicaklik.rmse),
-    bos(s.ruzgar.mae), bos(s.yagis.pod), bos(s.yagis.far), bos(s.yagis.csi),
-    bos(s.kural && s.kural.pod), bos(s.kural && s.kural.far), bos(s.kural && s.kural.csi),
-    s.sicaklik.n, s.yeterli ? 'evet' : 'hayir',
-  ].join(','));
-  // Aynı gün iki kez çalışırsa satırı çoğaltma
-  const mevcut = fs.readFileSync(csvYol, 'utf8').split('\n');
-  const yeni = mevcut.filter(l => !l.startsWith(bugun + ',')).concat(satirlar).filter(Boolean);
-  fs.writeFileSync(csvYol, [CSV_BASLIK, ...yeni.filter(l => l !== CSV_BASLIK)].join('\n') + '\n');
+  csvHazirla(csvYol);
+  const satirlar = [];
 
-  console.log(`Tamam: ${sonuclar.length} satır, pencere ${p.start}..${p.end}, dosya ${path.basename(jsonYol)}`);
+  for (const k of KONUMLAR) {
+    const sonuclar = await olcKonum(k, p);
+    fs.writeFileSync(
+      path.join(RESULTS_DIR, `daily-${bugun}-${k.id}.json`),
+      JSON.stringify({ olcumTarihi: bugun, konum: { id: k.id, ad: k.ad, lat: k.lat, lon: k.lon }, pencere: p, sonuclar }, null, 2) + '\n'
+    );
+    for (const s of sonuclar) {
+      satirlar.push([
+        bugun, k.ad, p.start, p.end, s.model, s.ufuk,
+        bos(s.sicaklik.bias), bos(s.sicaklik.mae), bos(s.sicaklik.rmse),
+        bos(s.ruzgar.mae), bos(s.yagis.pod), bos(s.yagis.far), bos(s.yagis.csi),
+        bos(s.kural && s.kural.pod), bos(s.kural && s.kural.far), bos(s.kural && s.kural.csi),
+        s.olasilik.durum, bos(s.hibritIleAyni === null ? '' : (s.hibritIleAyni ? 'evet' : 'hayir')),
+        s.sicaklik.n, s.yeterli ? 'evet' : 'hayir',
+      ].join(','));
+    }
+    console.log(`${k.ad}: ${sonuclar.length} satır`);
+  }
+
+  // Aynı gün tekrar çalışırsa o günün satırlarını yenile (çoğaltma yok)
+  const mevcut = fs.readFileSync(csvYol, 'utf8').split('\n');
+  const yeni = [CSV_BASLIK, ...mevcut.slice(1).filter(l => l && !l.startsWith(bugun + ',')), ...satirlar];
+  fs.writeFileSync(csvYol, yeni.join('\n') + '\n');
+  console.log(`Tamam: pencere ${p.start}..${p.end}, ${satirlar.length} satır eklendi`);
 }
 
 main().catch(e => {
