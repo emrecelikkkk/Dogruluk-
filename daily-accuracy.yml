@@ -1,0 +1,31 @@
+name: Günlük doğruluk ölçümü
+
+on:
+  schedule:
+    - cron: "30 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  olc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Doğruluk ölçümünü çalıştır
+        run: node scripts/daily.js
+      - name: Sonucu depoya kaydet
+        run: |
+          git config user.name "dogruluk-bot"
+          git config user.email "dogruluk-bot@users.noreply.github.com"
+          git add results
+          if git diff --cached --quiet; then
+            echo "Değişiklik yok"
+          else
+            git commit -m "Günlük doğruluk sonucu $(date -u +%Y-%m-%d)"
+            git push
+          fi
