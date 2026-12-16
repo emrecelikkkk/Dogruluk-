@@ -1,38 +1,37 @@
 {
-  "guncellemeZamani": "2026-12-16T20:15:11.737Z",
+  "tarih": "2026-12-16",
+  "guncelleme": "2026-12-16T20:20:44.372Z",
   "konumlar": {
-    "kahramanmaras": {
-      "istasyon": {
-        "il": "Kahramanmaraş",
-        "ilce": "Merkez",
-        "rakim": 0,
-        "merkezId": 94601
-      },
-      "anlik": {
-        "aktuelBasinc": 949.3,
-        "denizSicaklik": -9999,
-        "denizeIndirgenmisBasinc": 1016.4,
-        "gorus": 52440,
-        "hadiseKodu": "CB",
-        "istNo": 17255,
-        "kapalilik": -9999,
-        "karYukseklik": -9999,
-        "nem": 47,
-        "rasatMetar": "-9999",
-        "rasatSinoptik": "-9999",
-        "rasatTaf": "-9999",
-        "ruzgarHiz": 15.840000000000002,
-        "ruzgarYon": 9,
+    "Kahramanmaras": {
+      "istasyon": "Kahramanmaraş - Merkez (94601)",
+      "gerceklesen": {
         "sicaklik": 7.6,
-        "veriZamani": "2026-12-16T20:14:00.000Z",
-        "yagis00Now": 0,
-        "yagis10Dk": 0,
-        "yagis12Saat": 0,
-        "yagis1Saat": 0,
-        "yagis24Saat": 0,
-        "yagis6Saat": 0,
-        "denizVeriZamani": "2026-12-16T20:14:00.000Z",
-        "hissedilenSicaklik": 7.6
+        "ruzgar": 12.96,
+        "nem": 46,
+        "basinc": 1016.2
+      },
+      "tahminler": {
+        "1": {
+          "hedef_tarih": "2026-12-17",
+          "sicaklik_ort": 4,
+          "sicaklik_min": 1,
+          "sicaklik_max": 7,
+          "ruzgar_hiz": 13
+        },
+        "2": {
+          "hedef_tarih": "2026-12-18",
+          "sicaklik_ort": 3,
+          "sicaklik_min": -2,
+          "sicaklik_max": 8,
+          "ruzgar_hiz": 11
+        },
+        "3": {
+          "hedef_tarih": "2026-12-19",
+          "sicaklik_ort": 5.5,
+          "sicaklik_min": 0,
+          "sicaklik_max": 11,
+          "ruzgar_hiz": 4
+        }
       },
       "saatlik": [
         {
@@ -125,91 +124,38 @@
           "ruzgarHizi": 9,
           "maksimumRuzgarHizi": 32
         }
-      ],
-      "gunluk": {
-        "enDusukGun1": 1,
-        "enDusukGun2": -2,
-        "enDusukGun3": 0,
-        "enDusukGun4": 3,
-        "enDusukGun5": 4,
-        "enDusukNemGun1": 37,
-        "enDusukNemGun2": 36,
-        "enDusukNemGun3": 28,
-        "enDusukNemGun4": 33,
-        "enDusukNemGun5": 33,
-        "enYuksekGun1": 7,
-        "enYuksekGun2": 8,
-        "enYuksekGun3": 11,
-        "enYuksekGun4": 11,
-        "enYuksekGun5": 12,
-        "enYuksekNemGun1": 62,
-        "enYuksekNemGun2": 74,
-        "enYuksekNemGun3": 67,
-        "enYuksekNemGun4": 55,
-        "enYuksekNemGun5": 59,
-        "hadiseGun1": "R",
-        "hadiseGun2": "R",
-        "hadiseGun3": "AB",
-        "hadiseGun4": "AB",
-        "hadiseGun5": "AB",
-        "istNo": 94601,
-        "ruzgarHizGun1": 13,
-        "ruzgarHizGun2": 11,
-        "ruzgarHizGun3": 4,
-        "ruzgarHizGun4": 4,
-        "ruzgarHizGun5": 3,
-        "ruzgarYonGun1": 338,
-        "ruzgarYonGun2": 332,
-        "ruzgarYonGun3": 348,
-        "ruzgarYonGun4": 194,
-        "ruzgarYonGun5": 194,
-        "tarihGun1": "2026-12-17T00:00:00.000Z",
-        "tarihGun2": "2026-12-18T00:00:00.000Z",
-        "tarihGun3": "2026-12-19T00:00:00.000Z",
-        "tarihGun4": "2026-12-20T00:00:00.000Z",
-        "tarihGun5": "2026-12-21T00:00:00.000Z",
-        "enDusukGun0": 6,
-        "enDusukNemGun0": 69,
-        "enYuksekGun0": 10,
-        "enYuksekNemGun0": 96,
-        "hadiseGun0": "SY",
-        "ruzgarHizGun0": 8,
-        "ruzgarYonGun0": 330,
-        "tarihGun0": "2026-12-16T00:00:00.000Z"
-      }
+      ]
     },
-    "istanbul": {
-      "istasyon": {
-        "il": "İstanbul",
-        "ilce": "Bakırköy",
-        "rakim": 33,
-        "merkezId": 93401
-      },
-      "anlik": {
-        "aktuelBasinc": 1027.5,
-        "denizSicaklik": -9999,
-        "denizeIndirgenmisBasinc": 1030.7,
-        "gorus": 10000,
-        "hadiseKodu": "A",
-        "istNo": 17060,
-        "kapalilik": 0,
-        "karYukseklik": -9999,
-        "nem": 75,
-        "rasatMetar": "LTBA 161950Z 36003KT CAVOK 03/M01 Q1030 RMK RWY23 35002KT =",
-        "rasatSinoptik": "-9999",
-        "rasatTaf": "-9999",
-        "ruzgarHiz": 3.9600000000000004,
-        "ruzgarYon": 28,
+    "Istanbul": {
+      "istasyon": "İstanbul - Bakırköy (93401)",
+      "gerceklesen": {
         "sicaklik": 2.4,
-        "veriZamani": "2026-12-16T19:58:00.000Z",
-        "yagis00Now": 0.2,
-        "yagis10Dk": 0,
-        "yagis12Saat": 0,
-        "yagis1Saat": 0,
-        "yagis24Saat": 0.4,
-        "yagis6Saat": 0,
-        "denizVeriZamani": "2026-12-16T06:00:00.000Z",
-        "hissedilenSicaklik": 2.4
+        "ruzgar": 3.9600000000000004,
+        "nem": 75,
+        "basinc": 1030.7
+      },
+      "tahminler": {
+        "1": {
+          "hedef_tarih": "2026-12-17",
+          "sicaklik_ort": 4.5,
+          "sicaklik_min": 0,
+          "sicaklik_max": 9,
+          "ruzgar_hiz": 6
+        },
+        "2": {
+          "hedef_tarih": "2026-12-18",
+          "sicaklik_ort": 7,
+          "sicaklik_min": 3,
+          "sicaklik_max": 11,
+          "ruzgar_hiz": 7
+        },
+        "3": {
+          "hedef_tarih": "2026-12-19",
+          "sicaklik_ort": 10,
+          "sicaklik_min": 6,
+          "sicaklik_max": 14,
+          "ruzgar_hiz": 24
+        }
       },
       "saatlik": [
         {
@@ -302,58 +248,7 @@
           "ruzgarHizi": 6,
           "maksimumRuzgarHizi": 12
         }
-      ],
-      "gunluk": {
-        "enDusukGun1": 0,
-        "enDusukGun2": 3,
-        "enDusukGun3": 6,
-        "enDusukGun4": 11,
-        "enDusukGun5": 10,
-        "enDusukNemGun1": 59,
-        "enDusukNemGun2": 64,
-        "enDusukNemGun3": 67,
-        "enDusukNemGun4": 73,
-        "enDusukNemGun5": 71,
-        "enYuksekGun1": 9,
-        "enYuksekGun2": 11,
-        "enYuksekGun3": 14,
-        "enYuksekGun4": 16,
-        "enYuksekGun5": 15,
-        "enYuksekNemGun1": 86,
-        "enYuksekNemGun2": 77,
-        "enYuksekNemGun3": 88,
-        "enYuksekNemGun4": 79,
-        "enYuksekNemGun5": 82,
-        "hadiseGun1": "PUS",
-        "hadiseGun2": "AB",
-        "hadiseGun3": "PB",
-        "hadiseGun4": "PB",
-        "hadiseGun5": "PB",
-        "istNo": 93401,
-        "ruzgarHizGun1": 6,
-        "ruzgarHizGun2": 7,
-        "ruzgarHizGun3": 24,
-        "ruzgarHizGun4": 23,
-        "ruzgarHizGun5": 18,
-        "ruzgarYonGun1": 42,
-        "ruzgarYonGun2": 77,
-        "ruzgarYonGun3": 204,
-        "ruzgarYonGun4": 209,
-        "ruzgarYonGun5": 209,
-        "tarihGun1": "2026-12-17T00:00:00.000Z",
-        "tarihGun2": "2026-12-18T00:00:00.000Z",
-        "tarihGun3": "2026-12-19T00:00:00.000Z",
-        "tarihGun4": "2026-12-20T00:00:00.000Z",
-        "tarihGun5": "2026-12-21T00:00:00.000Z",
-        "enDusukGun0": 4,
-        "enDusukNemGun0": 62,
-        "enYuksekGun0": 7,
-        "enYuksekNemGun0": 85,
-        "hadiseGun0": "PB",
-        "ruzgarHizGun0": 28,
-        "ruzgarYonGun0": 22,
-        "tarihGun0": "2026-12-16T00:00:00.000Z"
-      }
+      ]
     }
   }
 }
