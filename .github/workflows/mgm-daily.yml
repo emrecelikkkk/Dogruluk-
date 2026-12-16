@@ -3,7 +3,7 @@ name: MGM Veri Cekme
 on:
   workflow_dispatch: # Actions sekmesinden elle çalıştırabilmen için
   schedule:
-    - cron: '15 4,10,16,22 * * *' # Günde 4 kez (TSİ 07:15, 13:15, 19:15, 01:15) çalışır
+    - cron: '10 */3 * * *' # Günde 4 kez (TSİ 07:15, 13:15, 19:15, 01:15) çalışır
 
 permissions:
   contents: write
