@@ -1,5 +1,5 @@
 {
-  "guncellemeZamani": "2026-12-16T20:09:07.428Z",
+  "guncellemeZamani": "2026-12-16T20:15:11.737Z",
   "konumlar": {
     "kahramanmaras": {
       "istasyon": {
@@ -9,10 +9,10 @@
         "merkezId": 94601
       },
       "anlik": {
-        "aktuelBasinc": 949.2,
+        "aktuelBasinc": 949.3,
         "denizSicaklik": -9999,
-        "denizeIndirgenmisBasinc": 1016.3,
-        "gorus": 59800,
+        "denizeIndirgenmisBasinc": 1016.4,
+        "gorus": 52440,
         "hadiseKodu": "CB",
         "istNo": 17255,
         "kapalilik": -9999,
@@ -21,18 +21,18 @@
         "rasatMetar": "-9999",
         "rasatSinoptik": "-9999",
         "rasatTaf": "-9999",
-        "ruzgarHiz": 22.32,
-        "ruzgarYon": 357,
-        "sicaklik": 7.8,
-        "veriZamani": "2026-12-16T20:04:00.000Z",
+        "ruzgarHiz": 15.840000000000002,
+        "ruzgarYon": 9,
+        "sicaklik": 7.6,
+        "veriZamani": "2026-12-16T20:14:00.000Z",
         "yagis00Now": 0,
         "yagis10Dk": 0,
         "yagis12Saat": 0,
         "yagis1Saat": 0,
         "yagis24Saat": 0,
         "yagis6Saat": 0,
-        "denizVeriZamani": "2026-12-16T20:04:00.000Z",
-        "hissedilenSicaklik": 7.8
+        "denizVeriZamani": "2026-12-16T20:14:00.000Z",
+        "hissedilenSicaklik": 7.6
       },
       "saatlik": [
         {
@@ -186,9 +186,9 @@
         "merkezId": 93401
       },
       "anlik": {
-        "aktuelBasinc": 1027.6,
+        "aktuelBasinc": 1027.5,
         "denizSicaklik": -9999,
-        "denizeIndirgenmisBasinc": 1030.8,
+        "denizeIndirgenmisBasinc": 1030.7,
         "gorus": 10000,
         "hadiseKodu": "A",
         "istNo": 17060,
@@ -198,10 +198,10 @@
         "rasatMetar": "LTBA 161950Z 36003KT CAVOK 03/M01 Q1030 RMK RWY23 35002KT =",
         "rasatSinoptik": "-9999",
         "rasatTaf": "-9999",
-        "ruzgarHiz": 5.04,
-        "ruzgarYon": 360,
-        "sicaklik": 2.5,
-        "veriZamani": "2026-12-16T19:50:00.000Z",
+        "ruzgarHiz": 3.9600000000000004,
+        "ruzgarYon": 28,
+        "sicaklik": 2.4,
+        "veriZamani": "2026-12-16T19:58:00.000Z",
         "yagis00Now": 0.2,
         "yagis10Dk": 0,
         "yagis12Saat": 0,
@@ -209,7 +209,7 @@
         "yagis24Saat": 0.4,
         "yagis6Saat": 0,
         "denizVeriZamani": "2026-12-16T06:00:00.000Z",
-        "hissedilenSicaklik": 2.5
+        "hissedilenSicaklik": 2.4
       },
       "saatlik": [
         {
