@@ -1,4 +1,3 @@
-
 const fs = require('fs');
 const path = require('path');
 
@@ -20,7 +19,6 @@ async function fetchJson(url) {
   return res.json();
 }
 
-// Tarih yardımcısı (YYYY-MM-DD)
 function addDays(dateStr, days) {
   const d = new Date(dateStr + 'T00:00:00Z');
   d.setUTCDate(d.getUTCDate() + days);
@@ -32,8 +30,17 @@ async function run() {
   const mgmDir = path.join(resultsDir, 'mgm');
   if (!fs.existsSync(mgmDir)) fs.mkdirSync(mgmDir, { recursive: true });
 
-  const bugun = new Date().toISOString().slice(0, 10);
-  const kayit = { tarih: bugun, guncelleme: new Date().toISOString(), konumlar: {} };
+  // Türkiye saati (UTC+3) bazlı gün anahtarı
+  const simdiTr = new Date(Date.now() + 3 * 60 * 60 * 1000);
+  const bugun = simdiTr.toISOString().slice(0, 10);
+  const dosyaYolu = path.join(mgmDir, `mgm-${bugun}.json`);
+
+  // Bugüne ait dosya zaten varsa üzerine yazma, mevcut ölçümleri koru
+  let kayit = fs.existsSync(dosyaYolu)
+    ? JSON.parse(fs.readFileSync(dosyaYolu, 'utf8'))
+    : { tarih: bugun, konumlar: {} };
+
+  kayit.sonGuncelleme = new Date().toISOString();
 
   for (const hedef of HEDEFLER) {
     try {
@@ -51,15 +58,51 @@ async function run() {
       const gunlukVeri = gunluk[0] || {};
       const saatlikListe = saatlik[0]?.tahmin || [];
 
-      // Günlük ortalama/min/maks tahminleri (1, 2 ve 3. gün)
-      const tahminler = {};
+      if (!kayit.konumlar[hedef.etiket]) {
+        kayit.konumlar[hedef.etiket] = {
+          istasyon: `${merkez.il} - ${merkez.ilce} (${merkez.merkezId})`,
+          olcumler: [],
+          tahminler: {},
+          saatlikTahminArsivi: []
+        };
+      }
+
+      const konumObj = kayit.konumlar[hedef.etiket];
+
+      // 1. Yeni anlık gözlemi (aynı veriZamani değilse) listeye ekle
+      if (anlik.veriZamani && !konumObj.olcumler.some(o => o.zaman === anlik.veriZamani)) {
+        konumObj.olcumler.push({
+          zaman: anlik.veriZamani,
+          sicaklik: anlik.sicaklik > -900 ? anlik.sicaklik : null,
+          ruzgar: anlik.ruzgarHiz > -900 ? anlik.ruzgarHiz : null,
+          nem: anlik.nem > -900 ? anlik.nem : null,
+          basinc: anlik.denizeIndirgenmisBasinc > -900 ? anlik.denizeIndirgenmisBasinc : null
+        });
+      }
+
+      // 2. Gün içindeki tüm ölçümlerden gerçek özet istatistik çıkar
+      const gecerliSicakliklar = konumObj.olcumler.map(o => o.sicaklik).filter(v => v !== null);
+      const gecerliRuzgarlar = konumObj.olcumler.map(o => o.ruzgar).filter(v => v !== null);
+
+      konumObj.gerceklesenOzet = {
+        ornekSayisi: gecerliSicakliklar.length,
+        sicaklik_ort: gecerliSicakliklar.length > 0
+          ? Number((gecerliSicakliklar.reduce((a, b) => a + b, 0) / gecerliSicakliklar.length).toFixed(2))
+          : null,
+        sicaklik_min: gecerliSicakliklar.length > 0 ? Math.min(...gecerliSicakliklar) : null,
+        sicaklik_max: gecerliSicakliklar.length > 0 ? Math.max(...gecerliSicakliklar) : null,
+        ruzgar_ort: gecerliRuzgarlar.length > 0
+          ? Number((gecerliRuzgarlar.reduce((a, b) => a + b, 0) / gecerliRuzgarlar.length).toFixed(2))
+          : null
+      };
+
+      // 3. 1, 2 ve 3 günlük tahminleri kaydet
       [1, 2, 3].forEach(gun => {
         const minT = gunlukVeri[`enDusukGun${gun}`];
         const maxT = gunlukVeri[`enYuksekGun${gun}`];
         const ruzgar = gunlukVeri[`ruzgarHizGun${gun}`];
-        const hedefTarih = addDays(bugun, gun);
-        tahminler[gun] = {
-          hedef_tarih: hedefTarih,
+        konumObj.tahminler[gun] = {
+          hedef_tarih: addDays(bugun, gun),
           sicaklik_ort: (minT !== undefined && maxT !== undefined) ? Number(((minT + maxT) / 2).toFixed(2)) : null,
           sicaklik_min: minT ?? null,
           sicaklik_max: maxT ?? null,
@@ -67,29 +110,21 @@ async function run() {
         };
       });
 
-      kayit.konumlar[hedef.etiket] = {
-        istasyon: `${merkez.il} - ${merkez.ilce} (${merkez.merkezId})`,
-        gerceklesen: {
-          sicaklik: anlik.sicaklik > -900 ? anlik.sicaklik : null,
-          ruzgar: anlik.ruzgarHiz > -900 ? anlik.ruzgarHiz : null,
-          nem: anlik.nem > -900 ? anlik.nem : null,
-          basinc: anlik.denizeIndirgenmisBasinc > -900 ? anlik.denizeIndirgenmisBasinc : null
-        },
-        tahminler,
-        saatlik: saatlikListe
-      };
+      // 4. Saatlik tahmin snapshot'ını ekle
+      konumObj.saatlikTahminArsivi.push({
+        kayitZamani: new Date().toISOString(),
+        tahminler: saatlikListe
+      });
 
-      console.log(`MGM veri çekildi: ${hedef.etiket}`);
+      console.log(`Başarılı: ${hedef.etiket} (Bugünkü toplam gözlem: ${konumObj.olcumler.length})`);
     } catch (err) {
       console.error(`Hata (${hedef.etiket}):`, err.message);
     }
   }
 
-  // 1. Günlük arşive ve latest dosyasına kaydet
-  fs.writeFileSync(path.join(mgmDir, `mgm-${bugun}.json`), JSON.stringify(kayit, null, 2));
+  fs.writeFileSync(dosyaYolu, JSON.stringify(kayit, null, 2));
   fs.writeFileSync(path.join(resultsDir, 'mgm-latest.json'), JSON.stringify(kayit, null, 2));
 
-  // 2. Doğruluk Tablosu (mgm-history.csv) Hesapla
   hesaplaVeYazCsv(mgmDir, resultsDir, bugun);
 }
 
@@ -101,9 +136,8 @@ function hesaplaVeYazCsv(mgmDir, resultsDir, bugun) {
     arsiv[icerik.tarih] = icerik;
   }
 
-  // Son 7 günlük pencere için gerçekleşen gözlemlerle geçmiş tahminleri eşleştir
   const satirlar = [
-    'olcum_tarihi,konum,pencere_bas,pencere_bit,model,ufuk_gun,sicaklik_yanlilik,sicaklik_mae,sicaklik_rmse,ruzgar_mae'
+    'olcum_tarihi,konum,pencere_bas,pencere_bit,model,ufuk_gun,ornek_saat,sicaklik_yanlilik,sicaklik_mae,sicaklik_rmse,ruzgar_mae'
   ];
 
   const pencereBit = addDays(bugun, -1);
@@ -117,23 +151,25 @@ function hesaplaVeYazCsv(mgmDir, resultsDir, bugun) {
       let mutlakHatalar = [];
       let kareHatalar = [];
       let ruzgarHatalar = [];
+      let toplamOrnek = 0;
 
-      // Son 7 gün içindeki her bir günü kontrol et
       for (let i = 1; i <= 7; i++) {
         const hedefGun = addDays(bugun, -i);
         const tahminYapilanGun = addDays(hedefGun, -ufuk);
 
-        const gercekKayit = arsiv[hedefGun]?.konumlar?.[konum]?.gerceklesen;
+        const gercekOzet = arsiv[hedefGun]?.konumlar?.[konum]?.gerceklesenOzet;
         const tahminKayit = arsiv[tahminYapilanGun]?.konumlar?.[konum]?.tahminler?.[ufuk];
 
-        if (gercekKayit && tahminKayit && gercekKayit.sicaklik !== null && tahminKayit.sicaklik_ort !== null) {
-          const fark = tahminKayit.sicaklik_ort - gercekKayit.sicaklik;
+        // En az 3 farklı saatte gözlem alınmış günleri güvenilir kabul et
+        if (gercekOzet && gercekOzet.ornekSayisi >= 3 && tahminKayit && gercekOzet.sicaklik_ort !== null && tahminKayit.sicaklik_ort !== null) {
+          const fark = tahminKayit.sicaklik_ort - gercekOzet.sicaklik_ort;
           hatalar.push(fark);
           mutlakHatalar.push(Math.abs(fark));
           kareHatalar.push(fark * fark);
+          toplamOrnek += gercekOzet.ornekSayisi;
 
-          if (gercekKayit.ruzgar !== null && tahminKayit.ruzgar_hiz !== null) {
-            ruzgarHatalar.push(Math.abs(tahminKayit.ruzgar_hiz - gercekKayit.ruzgar));
+          if (gercekOzet.ruzgar_ort !== null && tahminKayit.ruzgar_hiz !== null) {
+            ruzgarHatalar.push(Math.abs(tahminKayit.ruzgar_hiz - gercekOzet.ruzgar_ort));
           }
         }
       }
@@ -147,16 +183,14 @@ function hesaplaVeYazCsv(mgmDir, resultsDir, bugun) {
           ? (ruzgarHatalar.reduce((a, b) => a + b, 0) / ruzgarHatalar.length).toFixed(2)
           : '';
 
-        satirlar.push(`${bugun},${konum},${pencereBas},${pencereBit},MGM,${ufuk},${yanlilik},${mae},${rmse},${rMae}`);
+        satirlar.push(`${bugun},${konum},${pencereBas},${pencereBit},MGM,${ufuk},${toplamOrnek},${yanlilik},${mae},${rmse},${rMae}`);
       } else {
-        // Henüz geçmiş gün arşivi birikmediyse bilgi satırı olarak boş metrik basar
-        satirlar.push(`${bugun},${konum},${pencereBas},${pencereBit},MGM,${ufuk},,,,`);
+        satirlar.push(`${bugun},${konum},${pencereBas},${pencereBit},MGM,${ufuk},0,,,,`);
       }
     }
   }
 
   fs.writeFileSync(path.join(resultsDir, 'mgm-history.csv'), satirlar.join('\n') + '\n');
-  console.log('results/mgm-history.csv güncellendi.');
 }
 
 run();
