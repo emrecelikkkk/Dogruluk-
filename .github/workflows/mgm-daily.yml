@@ -1,0 +1,33 @@
+name: MGM Veri Cekme
+
+on:
+  workflow_dispatch: # Actions sekmesinden elle çalıştırabilmen için
+  schedule:
+    - cron: '15 4,10,16,22 * * *' # Günde 4 kez (TSİ 07:15, 13:15, 19:15, 01:15) çalışır
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-mgm:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu Cek
+        uses: actions/checkout@v4
+
+      - name: Node.js Kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: MGM Betigini Calistir
+        run: node scripts/mgm.js
+
+      - name: Degisiklikleri Kaydet (Commit & Push)
+        run: |
+          git config user.name "dogruluk-bot"
+          git config user.email "actions@github.com"
+          git add results/
+          git commit -m "MGM ham veri guncellemesi" || exit 0
+          git push
+          
