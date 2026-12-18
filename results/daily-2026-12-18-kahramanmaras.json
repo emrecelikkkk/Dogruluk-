@@ -1,0 +1,459 @@
+{
+  "olcumTarihi": "2026-12-18",
+  "konum": {
+    "id": "kahramanmaras",
+    "ad": "Kahramanmaraş",
+    "lat": "37.59",
+    "lon": "36.94"
+  },
+  "pencere": {
+    "start": "2026-12-05",
+    "end": "2026-12-11"
+  },
+  "sonuclar": [
+    {
+      "model": "Hibrit (uygulama)",
+      "ufuk": 1,
+      "sicaklik": {
+        "n": 168,
+        "bias": 0.94,
+        "mae": 1.27,
+        "rmse": 1.64
+      },
+      "ruzgar": {
+        "mae": 2.64,
+        "n": 168
+      },
+      "yagis": {
+        "n": 168,
+        "hits": 32,
+        "misses": 15,
+        "falseAlarms": 0,
+        "correctNegatives": 121,
+        "pod": 0.68,
+        "far": 0,
+        "csi": 0.68
+      },
+      "kural": null,
+      "olasilik": {
+        "durum": "hepsi_sifir",
+        "alanVar": true,
+        "anahtar": "precipitation_probability_previous_day1",
+        "sayi": 168,
+        "maks": 0,
+        "esikUstuSaat": 0,
+        "olcek": "belirsiz (tüm değerler 0)",
+        "kuralGecerli": false
+      },
+      "yeterli": true,
+      "hibritIleAyni": null
+    },
+    {
+      "model": "Hibrit (uygulama)",
+      "ufuk": 2,
+      "sicaklik": {
+        "n": 168,
+        "bias": 0.86,
+        "mae": 1.29,
+        "rmse": 1.65
+      },
+      "ruzgar": {
+        "mae": 2.68,
+        "n": 168
+      },
+      "yagis": {
+        "n": 168,
+        "hits": 33,
+        "misses": 14,
+        "falseAlarms": 6,
+        "correctNegatives": 115,
+        "pod": 0.7,
+        "far": 0.15,
+        "csi": 0.62
+      },
+      "kural": null,
+      "olasilik": {
+        "durum": "hepsi_sifir",
+        "alanVar": true,
+        "anahtar": "precipitation_probability_previous_day2",
+        "sayi": 168,
+        "maks": 0,
+        "esikUstuSaat": 0,
+        "olcek": "belirsiz (tüm değerler 0)",
+        "kuralGecerli": false
+      },
+      "yeterli": true,
+      "hibritIleAyni": null
+    },
+    {
+      "model": "Hibrit (uygulama)",
+      "ufuk": 3,
+      "sicaklik": {
+        "n": 168,
+        "bias": 0.68,
+        "mae": 1.24,
+        "rmse": 1.65
+      },
+      "ruzgar": {
+        "mae": 2.78,
+        "n": 168
+      },
+      "yagis": {
+        "n": 168,
+        "hits": 37,
+        "misses": 10,
+        "falseAlarms": 1,
+        "correctNegatives": 120,
+        "pod": 0.79,
+        "far": 0.03,
+        "csi": 0.77
+      },
+      "kural": null,
+      "olasilik": {
+        "durum": "hepsi_sifir",
+        "alanVar": true,
+        "anahtar": "precipitation_probability_previous_day3",
+        "sayi": 168,
+        "maks": 0,
+        "esikUstuSaat": 0,
+        "olcek": "belirsiz (tüm değerler 0)",
+        "kuralGecerli": false
+      },
+      "yeterli": true,
+      "hibritIleAyni": null
+    },
+    {
+      "model": "ECMWF",
+      "ufuk": 1,
+      "sicaklik": {
+        "n": 168,
+        "bias": -0.21,
+        "mae": 0.7,
+        "rmse": 0.88
+      },
+      "ruzgar": {
+        "mae": 2.42,
+        "n": 168
+      },
+      "yagis": {
+        "n": 168,
+        "hits": 42,
+        "misses": 5,
+        "falseAlarms": 3,
+        "correctNegatives": 118,
+        "pod": 0.89,
+        "far": 0.07,
+        "csi": 0.84
+      },
+      "kural": null,
+      "olasilik": {
+        "durum": "hepsi_sifir",
+        "alanVar": true,
+        "anahtar": "precipitation_probability_previous_day1",
+        "sayi": 168,
+        "maks": 0,
+        "esikUstuSaat": 0,
+        "olcek": "belirsiz (tüm değerler 0)",
+        "kuralGecerli": false
+      },
+      "yeterli": true,
+      "hibritIleAyni": false
+    },
+    {
+      "model": "ECMWF",
+      "ufuk": 2,
+      "sicaklik": {
+        "n": 168,
+        "bias": -0.1,
+        "mae": 0.99,
+        "rmse": 1.26
+      },
+      "ruzgar": {
+        "mae": 3.2,
+        "n": 168
+      },
+      "yagis": {
+        "n": 168,
+        "hits": 39,
+        "misses": 8,
+        "falseAlarms": 2,
+        "correctNegatives": 119,
+        "pod": 0.83,
+        "far": 0.05,
+        "csi": 0.8
+      },
+      "kural": null,
+      "olasilik": {
+        "durum": "hepsi_sifir",
+        "alanVar": true,
+        "anahtar": "precipitation_probability_previous_day2",
+        "sayi": 168,
+        "maks": 0,
+        "esikUstuSaat": 0,
+        "olcek": "belirsiz (tüm değerler 0)",
+        "kuralGecerli": false
+      },
+      "yeterli": true,
+      "hibritIleAyni": false
+    },
+    {
+      "model": "ECMWF",
+      "ufuk": 3,
+      "sicaklik": {
+        "n": 168,
+        "bias": -0.26,
+        "mae": 0.89,
+        "rmse": 1.13
+      },
+      "ruzgar": {
+        "mae": 2.87,
+        "n": 168
+      },
+      "yagis": {
+        "n": 168,
+        "hits": 43,
+        "misses": 4,
+        "falseAlarms": 4,
+        "correctNegatives": 117,
+        "pod": 0.91,
+        "far": 0.09,
+        "csi": 0.84
+      },
+      "kural": null,
+      "olasilik": {
+        "durum": "hepsi_sifir",
+        "alanVar": true,
+        "anahtar": "precipitation_probability_previous_day3",
+        "sayi": 168,
+        "maks": 0,
+        "esikUstuSaat": 0,
+        "olcek": "belirsiz (tüm değerler 0)",
+        "kuralGecerli": false
+      },
+      "yeterli": true,
+      "hibritIleAyni": false
+    },
+    {
+      "model": "GFS",
+      "ufuk": 1,
+      "sicaklik": {
+        "n": 168,
+        "bias": -0.53,
+        "mae": 0.91,
+        "rmse": 1.15
+      },
+      "ruzgar": {
+        "mae": 2.6,
+        "n": 168
+      },
+      "yagis": {
+        "n": 168,
+        "hits": 36,
+        "misses": 11,
+        "falseAlarms": 7,
+        "correctNegatives": 114,
+        "pod": 0.77,
+        "far": 0.16,
+        "csi": 0.67
+      },
+      "kural": null,
+      "olasilik": {
+        "durum": "hepsi_sifir",
+        "alanVar": true,
+        "anahtar": "precipitation_probability_previous_day1",
+        "sayi": 168,
+        "maks": 0,
+        "esikUstuSaat": 0,
+        "olcek": "belirsiz (tüm değerler 0)",
+        "kuralGecerli": false
+      },
+      "yeterli": true,
+      "hibritIleAyni": false
+    },
+    {
+      "model": "GFS",
+      "ufuk": 2,
+      "sicaklik": {
+        "n": 168,
+        "bias": -0.6,
+        "mae": 1.03,
+        "rmse": 1.26
+      },
+      "ruzgar": {
+        "mae": 2.55,
+        "n": 168
+      },
+      "yagis": {
+        "n": 168,
+        "hits": 44,
+        "misses": 3,
+        "falseAlarms": 4,
+        "correctNegatives": 117,
+        "pod": 0.94,
+        "far": 0.08,
+        "csi": 0.86
+      },
+      "kural": null,
+      "olasilik": {
+        "durum": "hepsi_sifir",
+        "alanVar": true,
+        "anahtar": "precipitation_probability_previous_day2",
+        "sayi": 168,
+        "maks": 0,
+        "esikUstuSaat": 0,
+        "olcek": "belirsiz (tüm değerler 0)",
+        "kuralGecerli": false
+      },
+      "yeterli": true,
+      "hibritIleAyni": false
+    },
+    {
+      "model": "GFS",
+      "ufuk": 3,
+      "sicaklik": {
+        "n": 168,
+        "bias": -0.24,
+        "mae": 1.04,
+        "rmse": 1.25
+      },
+      "ruzgar": {
+        "mae": 2.56,
+        "n": 168
+      },
+      "yagis": {
+        "n": 168,
+        "hits": 44,
+        "misses": 3,
+        "falseAlarms": 3,
+        "correctNegatives": 118,
+        "pod": 0.94,
+        "far": 0.06,
+        "csi": 0.88
+      },
+      "kural": null,
+      "olasilik": {
+        "durum": "hepsi_sifir",
+        "alanVar": true,
+        "anahtar": "precipitation_probability_previous_day3",
+        "sayi": 168,
+        "maks": 0,
+        "esikUstuSaat": 0,
+        "olcek": "belirsiz (tüm değerler 0)",
+        "kuralGecerli": false
+      },
+      "yeterli": true,
+      "hibritIleAyni": false
+    },
+    {
+      "model": "ICON",
+      "ufuk": 1,
+      "sicaklik": {
+        "n": 168,
+        "bias": 0.94,
+        "mae": 1.27,
+        "rmse": 1.64
+      },
+      "ruzgar": {
+        "mae": 2.64,
+        "n": 168
+      },
+      "yagis": {
+        "n": 168,
+        "hits": 32,
+        "misses": 15,
+        "falseAlarms": 0,
+        "correctNegatives": 121,
+        "pod": 0.68,
+        "far": 0,
+        "csi": 0.68
+      },
+      "kural": null,
+      "olasilik": {
+        "durum": "hepsi_sifir",
+        "alanVar": true,
+        "anahtar": "precipitation_probability_previous_day1",
+        "sayi": 168,
+        "maks": 0,
+        "esikUstuSaat": 0,
+        "olcek": "belirsiz (tüm değerler 0)",
+        "kuralGecerli": false
+      },
+      "yeterli": true,
+      "hibritIleAyni": true
+    },
+    {
+      "model": "ICON",
+      "ufuk": 2,
+      "sicaklik": {
+        "n": 168,
+        "bias": 0.86,
+        "mae": 1.29,
+        "rmse": 1.65
+      },
+      "ruzgar": {
+        "mae": 2.68,
+        "n": 168
+      },
+      "yagis": {
+        "n": 168,
+        "hits": 33,
+        "misses": 14,
+        "falseAlarms": 6,
+        "correctNegatives": 115,
+        "pod": 0.7,
+        "far": 0.15,
+        "csi": 0.62
+      },
+      "kural": null,
+      "olasilik": {
+        "durum": "hepsi_sifir",
+        "alanVar": true,
+        "anahtar": "precipitation_probability_previous_day2",
+        "sayi": 168,
+        "maks": 0,
+        "esikUstuSaat": 0,
+        "olcek": "belirsiz (tüm değerler 0)",
+        "kuralGecerli": false
+      },
+      "yeterli": true,
+      "hibritIleAyni": true
+    },
+    {
+      "model": "ICON",
+      "ufuk": 3,
+      "sicaklik": {
+        "n": 168,
+        "bias": 0.68,
+        "mae": 1.24,
+        "rmse": 1.65
+      },
+      "ruzgar": {
+        "mae": 2.78,
+        "n": 168
+      },
+      "yagis": {
+        "n": 168,
+        "hits": 37,
+        "misses": 10,
+        "falseAlarms": 1,
+        "correctNegatives": 120,
+        "pod": 0.79,
+        "far": 0.03,
+        "csi": 0.77
+      },
+      "kural": null,
+      "olasilik": {
+        "durum": "hepsi_sifir",
+        "alanVar": true,
+        "anahtar": "precipitation_probability_previous_day3",
+        "sayi": 168,
+        "maks": 0,
+        "esikUstuSaat": 0,
+        "olcek": "belirsiz (tüm değerler 0)",
+        "kuralGecerli": false
+      },
+      "yeterli": true,
+      "hibritIleAyni": true
+    }
+  ]
+}
