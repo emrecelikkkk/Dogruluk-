@@ -38,28 +38,35 @@
           "ruzgar": 0,
           "nem": 85,
           "basinc": 1011.5
+        },
+        {
+          "zaman": "2026-12-28T12:53:00.000Z",
+          "sicaklik": 7.7,
+          "ruzgar": 1.08,
+          "nem": 99,
+          "basinc": 1012.1
         }
       ],
       "tahminler": {
         "1": {
           "hedef_tarih": "2026-12-29",
-          "sicaklik_ort": 8.5,
-          "sicaklik_min": 3,
-          "sicaklik_max": 14,
-          "ruzgar_hiz": -9999
-        },
-        "2": {
-          "hedef_tarih": "2026-12-30",
           "sicaklik_ort": 7.5,
           "sicaklik_min": 3,
           "sicaklik_max": 12,
           "ruzgar_hiz": -9999
         },
-        "3": {
-          "hedef_tarih": "2026-12-31",
+        "2": {
+          "hedef_tarih": "2026-12-30",
           "sicaklik_ort": 5.5,
           "sicaklik_min": 1,
           "sicaklik_max": 10,
+          "ruzgar_hiz": -9999
+        },
+        "3": {
+          "hedef_tarih": "2026-12-31",
+          "sicaklik_ort": 6,
+          "sicaklik_min": 1,
+          "sicaklik_max": 11,
           "ruzgar_hiz": -9999
         }
       },
@@ -388,14 +395,129 @@
               "maksimumRuzgarHizi": -9999
             }
           ]
+        },
+        {
+          "kayitZamani": "2026-12-28T12:58:15.809Z",
+          "tahminler": [
+            {
+              "tarih": "2026-12-28T15:00:00.000Z",
+              "hadise": "Y",
+              "sicaklik": 12,
+              "hissedilenSicaklik": -9999,
+              "nem": -9999,
+              "ruzgarYonu": -9999,
+              "ruzgarHizi": -9999,
+              "maksimumRuzgarHizi": -9999
+            },
+            {
+              "tarih": "2026-12-28T18:00:00.000Z",
+              "hadise": "Y",
+              "sicaklik": 10,
+              "hissedilenSicaklik": -9999,
+              "nem": -9999,
+              "ruzgarYonu": -9999,
+              "ruzgarHizi": -9999,
+              "maksimumRuzgarHizi": -9999
+            },
+            {
+              "tarih": "2026-12-28T21:00:00.000Z",
+              "hadise": "Y",
+              "sicaklik": 8,
+              "hissedilenSicaklik": -9999,
+              "nem": -9999,
+              "ruzgarYonu": -9999,
+              "ruzgarHizi": -9999,
+              "maksimumRuzgarHizi": -9999
+            },
+            {
+              "tarih": "2026-12-29T00:00:00.000Z",
+              "hadise": "CB",
+              "sicaklik": 5,
+              "hissedilenSicaklik": -9999,
+              "nem": -9999,
+              "ruzgarYonu": -9999,
+              "ruzgarHizi": -9999,
+              "maksimumRuzgarHizi": -9999
+            },
+            {
+              "tarih": "2026-12-29T03:00:00.000Z",
+              "hadise": "CB",
+              "sicaklik": 3,
+              "hissedilenSicaklik": -9999,
+              "nem": -9999,
+              "ruzgarYonu": -9999,
+              "ruzgarHizi": -9999,
+              "maksimumRuzgarHizi": -9999
+            },
+            {
+              "tarih": "2026-12-29T06:00:00.000Z",
+              "hadise": "Y",
+              "sicaklik": 5,
+              "hissedilenSicaklik": -9999,
+              "nem": -9999,
+              "ruzgarYonu": -9999,
+              "ruzgarHizi": -9999,
+              "maksimumRuzgarHizi": -9999
+            },
+            {
+              "tarih": "2026-12-29T09:00:00.000Z",
+              "hadise": "Y",
+              "sicaklik": 8,
+              "hissedilenSicaklik": -9999,
+              "nem": -9999,
+              "ruzgarYonu": -9999,
+              "ruzgarHizi": -9999,
+              "maksimumRuzgarHizi": -9999
+            },
+            {
+              "tarih": "2026-12-29T12:00:00.000Z",
+              "hadise": "Y",
+              "sicaklik": 12,
+              "hissedilenSicaklik": -9999,
+              "nem": -9999,
+              "ruzgarYonu": -9999,
+              "ruzgarHizi": -9999,
+              "maksimumRuzgarHizi": -9999
+            },
+            {
+              "tarih": "2026-12-29T15:00:00.000Z",
+              "hadise": "Y",
+              "sicaklik": 10,
+              "hissedilenSicaklik": -9999,
+              "nem": -9999,
+              "ruzgarYonu": -9999,
+              "ruzgarHizi": -9999,
+              "maksimumRuzgarHizi": -9999
+            },
+            {
+              "tarih": "2026-12-29T18:00:00.000Z",
+              "hadise": "Y",
+              "sicaklik": 8,
+              "hissedilenSicaklik": -9999,
+              "nem": -9999,
+              "ruzgarYonu": -9999,
+              "ruzgarHizi": -9999,
+              "maksimumRuzgarHizi": -9999
+            },
+            {
+              "tarih": "2026-12-29T21:00:00.000Z",
+              "hadise": "Y",
+              "sicaklik": 6,
+              "hissedilenSicaklik": -9999,
+              "nem": -9999,
+              "ruzgarYonu": -9999,
+              "ruzgarHizi": -9999,
+              "maksimumRuzgarHizi": -9999
+            }
+          ]
         }
       ],
       "gerceklesenOzet": {
-        "ornekSayisi": 5,
-        "sicaklik_ort": 9.96,
-        "sicaklik_min": 9.2,
+        "ornekSayisi": 6,
+        "sicaklik_ort": 9.58,
+        "sicaklik_min": 7.7,
         "sicaklik_max": 11.5,
-        "ruzgar_ort": 4.82
+        "ruzgar_ort": 4.2
       }
     },
     "Istanbul": {
@@ -421,28 +543,35 @@
           "ruzgar": 26.28,
           "nem": 81,
           "basinc": 1016.1
+        },
+        {
+          "zaman": "2026-12-28T12:40:00.000Z",
+          "sicaklik": 6.8,
+          "ruzgar": 16.2,
+          "nem": 79,
+          "basinc": 1016.5
         }
       ],
       "tahminler": {
         "1": {
           "hedef_tarih": "2026-12-29",
-          "sicaklik_ort": 7,
-          "sicaklik_min": 6,
-          "sicaklik_max": 8,
-          "ruzgar_hiz": -9999
-        },
-        "2": {
-          "hedef_tarih": "2026-12-30",
           "sicaklik_ort": 8,
           "sicaklik_min": 6,
           "sicaklik_max": 10,
           "ruzgar_hiz": -9999
         },
-        "3": {
-          "hedef_tarih": "2026-12-31",
+        "2": {
+          "hedef_tarih": "2026-12-30",
           "sicaklik_ort": 8,
           "sicaklik_min": 5,
           "sicaklik_max": 11,
+          "ruzgar_hiz": -9999
+        },
+        "3": {
+          "hedef_tarih": "2026-12-31",
+          "sicaklik_ort": 9,
+          "sicaklik_min": 6,
+          "sicaklik_max": 12,
           "ruzgar_hiz": -9999
         }
       },
@@ -771,16 +900,131 @@
               "maksimumRuzgarHizi": -9999
             }
           ]
+        },
+        {
+          "kayitZamani": "2026-12-28T12:58:16.119Z",
+          "tahminler": [
+            {
+              "tarih": "2026-12-28T15:00:00.000Z",
+              "hadise": "CB",
+              "sicaklik": 8,
+              "hissedilenSicaklik": -9999,
+              "nem": -9999,
+              "ruzgarYonu": -9999,
+              "ruzgarHizi": -9999,
+              "maksimumRuzgarHizi": -9999
+            },
+            {
+              "tarih": "2026-12-28T18:00:00.000Z",
+              "hadise": "CB",
+              "sicaklik": 7,
+              "hissedilenSicaklik": -9999,
+              "nem": -9999,
+              "ruzgarYonu": -9999,
+              "ruzgarHizi": -9999,
+              "maksimumRuzgarHizi": -9999
+            },
+            {
+              "tarih": "2026-12-28T21:00:00.000Z",
+              "hadise": "CB",
+              "sicaklik": 7,
+              "hissedilenSicaklik": -9999,
+              "nem": -9999,
+              "ruzgarYonu": -9999,
+              "ruzgarHizi": -9999,
+              "maksimumRuzgarHizi": -9999
+            },
+            {
+              "tarih": "2026-12-29T00:00:00.000Z",
+              "hadise": "CB",
+              "sicaklik": 6,
+              "hissedilenSicaklik": -9999,
+              "nem": -9999,
+              "ruzgarYonu": -9999,
+              "ruzgarHizi": -9999,
+              "maksimumRuzgarHizi": -9999
+            },
+            {
+              "tarih": "2026-12-29T03:00:00.000Z",
+              "hadise": "Y",
+              "sicaklik": 6,
+              "hissedilenSicaklik": -9999,
+              "nem": -9999,
+              "ruzgarYonu": -9999,
+              "ruzgarHizi": -9999,
+              "maksimumRuzgarHizi": -9999
+            },
+            {
+              "tarih": "2026-12-29T06:00:00.000Z",
+              "hadise": "Y",
+              "sicaklik": 8,
+              "hissedilenSicaklik": -9999,
+              "nem": -9999,
+              "ruzgarYonu": -9999,
+              "ruzgarHizi": -9999,
+              "maksimumRuzgarHizi": -9999
+            },
+            {
+              "tarih": "2026-12-29T09:00:00.000Z",
+              "hadise": "Y",
+              "sicaklik": 8,
+              "hissedilenSicaklik": -9999,
+              "nem": -9999,
+              "ruzgarYonu": -9999,
+              "ruzgarHizi": -9999,
+              "maksimumRuzgarHizi": -9999
+            },
+            {
+              "tarih": "2026-12-29T12:00:00.000Z",
+              "hadise": "Y",
+              "sicaklik": 10,
+              "hissedilenSicaklik": -9999,
+              "nem": -9999,
+              "ruzgarYonu": -9999,
+              "ruzgarHizi": -9999,
+              "maksimumRuzgarHizi": -9999
+            },
+            {
+              "tarih": "2026-12-29T15:00:00.000Z",
+              "hadise": "CB",
+              "sicaklik": 10,
+              "hissedilenSicaklik": -9999,
+              "nem": -9999,
+              "ruzgarYonu": -9999,
+              "ruzgarHizi": -9999,
+              "maksimumRuzgarHizi": -9999
+            },
+            {
+              "tarih": "2026-12-29T18:00:00.000Z",
+              "hadise": "CB",
+              "sicaklik": 8,
+              "hissedilenSicaklik": -9999,
+              "nem": -9999,
+              "ruzgarYonu": -9999,
+              "ruzgarHizi": -9999,
+              "maksimumRuzgarHizi": -9999
+            },
+            {
+              "tarih": "2026-12-29T21:00:00.000Z",
+              "hadise": "CB",
+              "sicaklik": 7,
+              "hissedilenSicaklik": -9999,
+              "nem": -9999,
+              "ruzgarYonu": -9999,
+              "ruzgarHizi": -9999,
+              "maksimumRuzgarHizi": -9999
+            }
+          ]
         }
       ],
       "gerceklesenOzet": {
-        "ornekSayisi": 3,
+        "ornekSayisi": 4,
         "sicaklik_ort": 6.77,
         "sicaklik_min": 6.3,
         "sicaklik_max": 7.1,
-        "ruzgar_ort": 23.76
+        "ruzgar_ort": 21.24
       }
     }
   },
-  "sonGuncelleme": "2026-12-28T10:00:16.246Z"
+  "sonGuncelleme": "2026-12-28T12:58:13.608Z"
 }
