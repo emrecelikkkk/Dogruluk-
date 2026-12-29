@@ -1,0 +1,479 @@
+{
+ "olusturma": "2026-12-29T19:30:10.610Z",
+ "gun": 45,
+ "istasyonSayisi": 50,
+ "saatSayisi": 52152,
+ "pay": {
+  "ecmwf": 0.3,
+  "icon": 0.7,
+  "gfs": 0
+ },
+ "degisti": false,
+ "aday": {
+  "ecmwf": 0.2,
+  "icon": 0.8,
+  "gfs": 0
+ },
+ "gorulmeyenKazanc": [
+  -0.003,
+  0.009
+ ],
+ "hata": {
+  "karma": 1.317,
+  "ecmwf": 1.702,
+  "icon": 1.341,
+  "gfs": 1.871
+ },
+ "istasyonlar": [
+  {
+   "id": "LTAC",
+   "ad": "Ankara Esenboğa",
+   "n": 1098,
+   "karma": 1.022,
+   "ecmwf": 1.519,
+   "icon": 1.077,
+   "gfs": 1.881
+  },
+  {
+   "id": "LTAF",
+   "ad": "Adana Şakirpaşa",
+   "n": 1098,
+   "karma": 1.04,
+   "ecmwf": 1.325,
+   "icon": 1.053,
+   "gfs": 1.643
+  },
+  {
+   "id": "LTAG",
+   "ad": "Adana İncirlik",
+   "n": 1095,
+   "karma": 1.139,
+   "ecmwf": 1.459,
+   "icon": 1.183,
+   "gfs": 1.738
+  },
+  {
+   "id": "LTAI",
+   "ad": "Antalya Havalimanı",
+   "n": 1098,
+   "karma": 0.997,
+   "ecmwf": 1.55,
+   "icon": 0.949,
+   "gfs": 1.613
+  },
+  {
+   "id": "LTAJ",
+   "ad": "Gaziantep",
+   "n": 1098,
+   "karma": 1.009,
+   "ecmwf": 1.199,
+   "icon": 1.041,
+   "gfs": 1.612
+  },
+  {
+   "id": "LTAN",
+   "ad": "Konya",
+   "n": 1096,
+   "karma": 1.271,
+   "ecmwf": 1.762,
+   "icon": 1.275,
+   "gfs": 1.813
+  },
+  {
+   "id": "LTAP",
+   "ad": "Merzifon",
+   "n": 1094,
+   "karma": 1.285,
+   "ecmwf": 1.457,
+   "icon": 1.357,
+   "gfs": 1.875
+  },
+  {
+   "id": "LTAR",
+   "ad": "Sivas",
+   "n": 1098,
+   "karma": 1.039,
+   "ecmwf": 1.502,
+   "icon": 1.222,
+   "gfs": 2.321
+  },
+  {
+   "id": "LTAT",
+   "ad": "Malatya",
+   "n": 1098,
+   "karma": 1.592,
+   "ecmwf": 2.288,
+   "icon": 1.496,
+   "gfs": 2.431
+  },
+  {
+   "id": "LTAU",
+   "ad": "Kayseri",
+   "n": 1098,
+   "karma": 1.367,
+   "ecmwf": 1.77,
+   "icon": 1.402,
+   "gfs": 2.368
+  },
+  {
+   "id": "LTAW",
+   "ad": "Tokat",
+   "n": 514,
+   "karma": 2.307,
+   "ecmwf": 2.636,
+   "icon": 2.311,
+   "gfs": 3.136
+  },
+  {
+   "id": "LTAY",
+   "ad": "Denizli Çardak",
+   "n": 1093,
+   "karma": 1.87,
+   "ecmwf": 2.048,
+   "icon": 2.087,
+   "gfs": 2.289
+  },
+  {
+   "id": "LTAZ",
+   "ad": "Nevşehir",
+   "n": 1098,
+   "karma": 1.502,
+   "ecmwf": 1.705,
+   "icon": 1.612,
+   "gfs": 2.138
+  },
+  {
+   "id": "LTBA",
+   "ad": "Atatürk Havalimanı",
+   "n": 1098,
+   "karma": 0.798,
+   "ecmwf": 0.852,
+   "icon": 0.868,
+   "gfs": 1.351
+  },
+  {
+   "id": "LTBD",
+   "ad": "Aydın",
+   "n": 1070,
+   "karma": 1.225,
+   "ecmwf": 1.402,
+   "icon": 1.327,
+   "gfs": 1.513
+  },
+  {
+   "id": "LTBF",
+   "ad": "Balıkesir",
+   "n": 1098,
+   "karma": 1.125,
+   "ecmwf": 1.419,
+   "icon": 1.133,
+   "gfs": 1.862
+  },
+  {
+   "id": "LTBH",
+   "ad": "Çanakkale",
+   "n": 1094,
+   "karma": 1.11,
+   "ecmwf": 1.227,
+   "icon": 1.282,
+   "gfs": 1.553
+  },
+  {
+   "id": "LTBJ",
+   "ad": "İzmir Adnan Menderes",
+   "n": 1098,
+   "karma": 0.982,
+   "ecmwf": 1.338,
+   "icon": 0.998,
+   "gfs": 1.578
+  },
+  {
+   "id": "LTBQ",
+   "ad": "Kocaeli Cengiz Topel",
+   "n": 1098,
+   "karma": 1.731,
+   "ecmwf": 1.639,
+   "icon": 1.913,
+   "gfs": 2.376
+  },
+  {
+   "id": "LTBR",
+   "ad": "Bursa Yenişehir",
+   "n": 1098,
+   "karma": 1.262,
+   "ecmwf": 1.537,
+   "icon": 1.31,
+   "gfs": 1.879
+  },
+  {
+   "id": "LTBS",
+   "ad": "Dalaman",
+   "n": 1098,
+   "karma": 1.28,
+   "ecmwf": 1.494,
+   "icon": 1.325,
+   "gfs": 1.819
+  },
+  {
+   "id": "LTBU",
+   "ad": "Çorlu",
+   "n": 1098,
+   "karma": 0.861,
+   "ecmwf": 0.876,
+   "icon": 0.945,
+   "gfs": 1.212
+  },
+  {
+   "id": "LTBY",
+   "ad": "Eskişehir",
+   "n": 1098,
+   "karma": 1.191,
+   "ecmwf": 1.345,
+   "icon": 1.241,
+   "gfs": 1.78
+  },
+  {
+   "id": "LTCA",
+   "ad": "Elazığ",
+   "n": 1097,
+   "karma": 1.47,
+   "ecmwf": 2.173,
+   "icon": 1.392,
+   "gfs": 2.114
+  },
+  {
+   "id": "LTCB",
+   "ad": "Ordu-Giresun",
+   "n": 1096,
+   "karma": 1.306,
+   "ecmwf": 1.215,
+   "icon": 1.484,
+   "gfs": 1.833
+  },
+  {
+   "id": "LTCC",
+   "ad": "Diyarbakır",
+   "n": 1098,
+   "karma": 0.971,
+   "ecmwf": 1.125,
+   "icon": 1.055,
+   "gfs": 1.886
+  },
+  {
+   "id": "LTCD",
+   "ad": "Erzincan",
+   "n": 1098,
+   "karma": 2.094,
+   "ecmwf": 2.898,
+   "icon": 1.974,
+   "gfs": 2.213
+  },
+  {
+   "id": "LTCE",
+   "ad": "Erzurum",
+   "n": 1098,
+   "karma": 2.582,
+   "ecmwf": 3.227,
+   "icon": 2.494,
+   "gfs": 2.828
+  },
+  {
+   "id": "LTCF",
+   "ad": "Kars",
+   "n": 1092,
+   "karma": 2.374,
+   "ecmwf": 3.16,
+   "icon": 2.224,
+   "gfs": 2.615
+  },
+  {
+   "id": "LTCG",
+   "ad": "Trabzon",
+   "n": 1098,
+   "karma": 1.233,
+   "ecmwf": 1.798,
+   "icon": 1.183,
+   "gfs": 2.063
+  },
+  {
+   "id": "LTCI",
+   "ad": "Van",
+   "n": 1098,
+   "karma": 1.606,
+   "ecmwf": 1.766,
+   "icon": 1.843,
+   "gfs": 1.843
+  },
+  {
+   "id": "LTCJ",
+   "ad": "Batman",
+   "n": 1092,
+   "karma": 1.316,
+   "ecmwf": 1.521,
+   "icon": 1.336,
+   "gfs": 2.106
+  },
+  {
+   "id": "LTCK",
+   "ad": "Muş",
+   "n": 512,
+   "karma": 1.477,
+   "ecmwf": 2.237,
+   "icon": 1.429,
+   "gfs": 1.764
+  },
+  {
+   "id": "LTCN",
+   "ad": "Kahramanmaraş",
+   "n": 1098,
+   "karma": 1.083,
+   "ecmwf": 1.375,
+   "icon": 1.123,
+   "gfs": 1.589
+  },
+  {
+   "id": "LTCP",
+   "ad": "Adıyaman",
+   "n": 490,
+   "karma": 1.144,
+   "ecmwf": 1.284,
+   "icon": 1.182,
+   "gfs": 1.13
+  },
+  {
+   "id": "LTCR",
+   "ad": "Mardin",
+   "n": 933,
+   "karma": 1.228,
+   "ecmwf": 1.33,
+   "icon": 1.26,
+   "gfs": 1.504
+  },
+  {
+   "id": "LTCS",
+   "ad": "Şanlıurfa GAP",
+   "n": 1098,
+   "karma": 0.754,
+   "ecmwf": 1.542,
+   "icon": 0.847,
+   "gfs": 0.999
+  },
+  {
+   "id": "LTCT",
+   "ad": "Iğdır",
+   "n": 1086,
+   "karma": 1.018,
+   "ecmwf": 1.622,
+   "icon": 1.03,
+   "gfs": 1.567
+  },
+  {
+   "id": "LTCV",
+   "ad": "Şırnak",
+   "n": 1091,
+   "karma": 0.861,
+   "ecmwf": 0.907,
+   "icon": 1.027,
+   "gfs": 1.471
+  },
+  {
+   "id": "LTCW",
+   "ad": "Hakkâri",
+   "n": 414,
+   "karma": 2.813,
+   "ecmwf": 3.266,
+   "icon": 2.765,
+   "gfs": 3.362
+  },
+  {
+   "id": "LTDA",
+   "ad": "Hatay",
+   "n": 1070,
+   "karma": 1.241,
+   "ecmwf": 1.568,
+   "icon": 1.206,
+   "gfs": 2.183
+  },
+  {
+   "id": "LTDB",
+   "ad": "Çukurova",
+   "n": 1098,
+   "karma": 0.968,
+   "ecmwf": 1.208,
+   "icon": 1.015,
+   "gfs": 1.639
+  },
+  {
+   "id": "LTFC",
+   "ad": "Isparta",
+   "n": 1098,
+   "karma": 1.614,
+   "ecmwf": 2.746,
+   "icon": 1.358,
+   "gfs": 2.375
+  },
+  {
+   "id": "LTFD",
+   "ad": "Balıkesir Koca Seyit",
+   "n": 1092,
+   "karma": 1.007,
+   "ecmwf": 1.305,
+   "icon": 1.063,
+   "gfs": 1.425
+  },
+  {
+   "id": "LTFE",
+   "ad": "Milas-Bodrum",
+   "n": 1098,
+   "karma": 1.307,
+   "ecmwf": 1.745,
+   "icon": 1.311,
+   "gfs": 1.821
+  },
+  {
+   "id": "LTFG",
+   "ad": "Gazipaşa",
+   "n": 1091,
+   "karma": 1.413,
+   "ecmwf": 2.923,
+   "icon": 1.083,
+   "gfs": 1.806
+  },
+  {
+   "id": "LTFH",
+   "ad": "Samsun Çarşamba",
+   "n": 1098,
+   "karma": 1.207,
+   "ecmwf": 1.387,
+   "icon": 1.246,
+   "gfs": 1.93
+  },
+  {
+   "id": "LTFJ",
+   "ad": "Sabiha Gökçen",
+   "n": 1098,
+   "karma": 0.949,
+   "ecmwf": 1.289,
+   "icon": 0.881,
+   "gfs": 1.336
+  },
+  {
+   "id": "LTFM",
+   "ad": "İstanbul Havalimanı",
+   "n": 1098,
+   "karma": 0.822,
+   "ecmwf": 1.003,
+   "icon": 0.799,
+   "gfs": 1.044
+  },
+  {
+   "id": "LTFO",
+   "ad": "Rize–Artvin",
+   "n": 1098,
+   "karma": 1.011,
+   "ecmwf": 2.124,
+   "icon": 1.037,
+   "gfs": 1.306
+  }
+ ]
+}
