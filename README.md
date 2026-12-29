@@ -17,6 +17,12 @@ Open-Meteo'nun geçmiş tahminlerini (previous-runs API) gerçekleşen değerler
 - Konumlar: Kahramanmaraş ve İstanbul (Hibrit ile ICON'un konuma göre ayrışıp ayrışmadığını görmek için).
 - `yeterli` sütunu: örnek sayısı 48 saatin altındaysa `hayir`. Bu sonuçlara güvenmeyin.
 
+## Türkiye geneli (haftalık, kendiliğinden)
+- `.github/workflows/turkiye.yml` her pazartesi sabahı çalışır; elle iş gerektirmez.
+- Yaklaşık 50 havalimanının son 45 günlük ölçümünü (Iowa State METAR arşivi) ECMWF, ICON ve GFS'nin bir gün önceki tahminleriyle karşılaştırır.
+- En doğru karma payını `results/turkiye.json` dosyasına yazar; Gökyüzü uygulaması payları buradan okur. Yeni pay, istasyonların iki yarısında da (seçilirken görülmeyenlerde) eskisinden iyi değilse benimsenmez.
+- Geçmiş: `results/turkiye-gecmis.csv`. Testler: `node turkiye.test.js`
+
 ## Dosyalar
 - `scripts/daily.js` — veri çekme, hesaplama, kayıt
 - `dogruluk-core.js` — saf hesaplama; betik ve sayfa aynı `horizonStats` fonksiyonunu kullanır

@@ -1,0 +1,11 @@
+const T = require('./scripts/turkiye.js'), assert = require('assert'); let n = 0;
+const t = (ad, f) => { f(); n++; console.log('✓', ad); };
+let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647 - 0.5;
+const uret = (hE, hI, hG) => Array.from({ length: 40 }, () => ({ c: Array.from({ length: 500 }, () => { const o = 10 + 10 * rnd(); return [o + hE * rnd(), o + hI * rnd(), o + hG * rnd(), o]; }) }));
+t('çok istasyonlu METAR okunur, eksik atılır', () => { const o = T.olcumOku('station,valid,tmpc\nLTAC,2026-12-12 00:20,5.0\nLTAC,2026-12-12 00:50,M\nLTAF,2026-12-12 00:20,9'); assert.deepStrictEqual(Object.keys(o), ['LTAC', 'LTAF']); assert.strictEqual(o.LTAC.length, 1); });
+t('saat başı ara değer', () => assert.strictEqual(T.saatBasi([{ ts: 2400, t: 4 }, { ts: 4800, t: 6 }]).get(3600), 5));
+t('eksik model saati atılır', () => assert.strictEqual(T.eslestir({ time: [0, 3600], temperature_2m_previous_day1_ecmwf_ifs025: [1, 2], temperature_2m_previous_day1_icon_seamless: [1, null], temperature_2m_previous_day1_gfs_seamless: [1, 2] }, new Map([[0, 1], [3600, 2]])).length, 1));
+t('belirgin iyi model öne geçer', () => { const k = T.paySec(uret(8, 8, 1), [0.3, 0.7, 0]); assert.ok(k.degisti && k.pay[2] > 0.8, JSON.stringify(k)); });
+t('zaten iyi olan pay değişmez', () => { const L = uret(4, 4, 12), k = T.paySec(L, T.enIyi(L)); assert.ok(!k.degisti); });
+t('paylar toplamı 1', () => { const p = T.enIyi(uret(3, 5, 7)); assert.ok(Math.abs(p[0] + p[1] + p[2] - 1) < 1e-9); });
+console.log(n + ' geçti');

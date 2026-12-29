@@ -1,0 +1,36 @@
+name: Türkiye geneli doğruluk
+
+on:
+  schedule:
+    - cron: "37 2 * * 1" # her pazartesi 05:37 (Türkiye saati)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/turkiye.js", ".github/workflows/turkiye.yml"]
+
+permissions:
+  contents: write
+
+concurrency: turkiye
+
+jobs:
+  olc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Birim testleri
+        run: node turkiye.test.js
+      - name: Türkiye ölçümünü çalıştır
+        run: node scripts/turkiye.js
+      - name: Sonucu depoya kaydet
+        run: |
+          git config user.name "dogruluk-bot"
+          git config user.email "dogruluk-bot@users.noreply.github.com"
+          git add results/turkiye.json results/turkiye-gecmis.csv
+          git commit -m "Türkiye geneli doğruluk $(date -u +%Y-%m-%d)" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done
+          exit 1
